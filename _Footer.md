@@ -1,1 +1,0 @@
-![temoto_logo_embedded_onb](https://user-images.githubusercontent.com/13798173/202213333-72527a59-39f6-4a67-b797-2383972d2482.png)
