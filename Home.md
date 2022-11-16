@@ -1,4 +1,4 @@
 Welcome to the temoto wiki!
 
-= Tutorials =
+## Tutorials
 * [[TeMoto Overview|TeMoto Overview]]
