@@ -32,9 +32,9 @@ Go to the *"UMRF Editor"* tab (depicted in Fig. 2). This tab consists of 2 main 
 </p> 
 Fig. 2. UMRF Editor tab
 
-* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add numbers"* (TODO: the name field has a bug, so ignore the name part)
+* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add numbers"* 
 * Add new input parameter by right-clicking on the "Input Parameters" item and selecing "Add new parameter".
-* Select the newly created parameter and change it's name to *"input_1"* and it's type to *"number"* (shown in Fig. 3).
+* Select the newly created parameter and change it's name to *"input_1"* and it's type to *"number"*.
 * Add another input parameter and change it's name to *"input_2"* and it's type to *"number"*.
 * Add an output parameter change it's name to *"output_1"* and it's type to *"number"*.
 
@@ -53,7 +53,7 @@ Fig. 4. UMRF Done
 ## 3) Generate the action package
 
 
-Go to the *"Generate Action"* tab (depicted in Fig. 5).
+Go to the *"Generate Actions"* tab (depicted in Fig. 5).
 
 * Name the action via *"Action Package Name"* field. The names are automatically forced to follow the `ROS package naming convention <http://www.ros.org/reps/rep-0144.html>`_. So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action.
 * Since this tutorial assumes that the Action Assistant was opened via TeMoto workspace (see the first step in this tutorial), then the directory where the action will be generated is automatically set. If that's not the case then select the directory where the action package is generated.
@@ -214,8 +214,6 @@ and terminal output should contain:
 
 Notice that it is possible to create a UMRF Graph using the action assistant. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle) 
 
-Parent and child relationship 
-Temoto execute the parent and when it finishes the action, continues with the children
 
 In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now. 
 
@@ -225,9 +223,9 @@ In order to connect the actions, select the parent node, then right click over t
 
 ### 6.1) Add a new action to the UMRF Editor canvas
 
-There are two ways to insert actions to mthe UMRF Graph: 
-* Right click on the UMRF Editor canvas and press ADD Action
-* Type a description on the Graph description field, then highlight the description and right click Annotate as action
+There are two ways to insert actions to the UMRF Graph: 
+1) Right click on the UMRF Editor canvas and press ADD Action
+2) Type a description on the Graph description field, then highlight the description and right click *Annotate as action*
 <p align="center">
   <img src="images/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
 </p> 
@@ -235,13 +233,7 @@ Fig. 6. UMRF Graph
 
 ### 6.2) Add an existing action 
 
-* Type a description on the Graph description field, then highlight the description and right click Annotate as Existing action
-<p align="center">
-  <img src="images/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
-</p> 
-
-
-
+* Type a description on the *Graph description* field, highlight it and then right click to get the *Annotate as Existing action* option, and select the desired temoto action from the list.
 
 <p align="center">
   <img src="images/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
