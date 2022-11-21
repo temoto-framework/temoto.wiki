@@ -14,7 +14,7 @@ roslaunch <name_of_your_temoto_namespace> action_assistant.launch
 This should bring up the start screen of the action assistant, depicted in Fig. 1. 
 
 <p align="center">
-  <img src="images/temoto_actions/TeMoto_action_assistant.png" alt="TeMoto Action Assistant" class="center" width="500"/>
+  <img src="figures/temoto_actions/TeMoto_action_assistant.png" alt="TeMoto Action Assistant" class="center" width="500"/>
 </p> 
 Fig. 1. Start screen of the TeMoto Action Assistant
  
@@ -28,7 +28,7 @@ Go to the *"UMRF Editor"* tab (depicted in Fig. 2). This tab consists of 2 main 
     * Item Editor section, which allows to edit the currently active item in the UMRF Viewer.
 
 <p align="center">
-  <img src="images/temoto_actions/UMRF_Editor_1.png" alt="UMRF Editor" class="center" width="500"/>
+  <img src="figures/temoto_actions/UMRF_Editor_1.png" alt="UMRF Editor" class="center" width="500"/>
 </p> 
 Fig. 2. UMRF Editor tab
 
@@ -41,12 +41,12 @@ Fig. 2. UMRF Editor tab
 The UMRF is now done (end result shown in Fig. 4).
 
 <p align="center">
-  <img src="images/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="500"/>
+  <img src="figures/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="500"/>
 </p> 
 Fig. 3. UMRF Editor tab
 
 <p align="center">
-  <img src="images/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="500"/>
+  <img src="figures/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="500"/>
 </p> 
 Fig. 4. UMRF Done
 
@@ -60,7 +60,7 @@ Go to the *"Generate Actions"* tab (depicted in Fig. 5).
 * Generate the package by clicking the *"Generate"* button.
 
 <p align="center">
-  <img src="images/temoto_actions/Generate_Package.png" alt="Generate Package" class="center" width="500"/>
+  <img src="figures/temoto_actions/Generate_Package.png" alt="Generate Package" class="center" width="500"/>
 </p> 
 Fig. 5. Generate Action tab
 
@@ -227,7 +227,7 @@ There are two ways to insert actions to the UMRF Graph:
 1) Right click on the UMRF Editor canvas and press ADD Action
 2) Type a description on the Graph description field, then highlight the description and right click *Annotate as action*
 <p align="center">
-  <img src="images/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
+  <img src="figures/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
 </p> 
 Fig. 6. UMRF Graph
 
@@ -236,7 +236,7 @@ Fig. 6. UMRF Graph
 * Type a description on the *Graph description* field, highlight it and then right click to get the *Annotate as Existing action* option, and select the desired temoto action from the list.
 
 <p align="center">
-  <img src="images/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
+  <img src="figures/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
 </p> 
 Fig. 7. UMRF Graph
 
