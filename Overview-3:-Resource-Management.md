@@ -6,7 +6,7 @@ Resource managers fill in the gap between the tasks and components by implementi
   <img src="figures/temoto_overview_3_resource_management_0.png" alt="Enabling features" class="center" width="35%"/>
 </p>
 
-## TLDR - For the impatient:
+## TLDR - For the impatient
 
 ***"What is a resource?"***
 >A resource can be anything that is needed to perform a task. All components, e.g., cameras, LIDARs, manipulators, data processing algorithms, can be viewed as resources. A resource can be composed of subresources. For example, a whole robot can be a single resource, composed of aforementioned components as sub-resources.
@@ -20,7 +20,7 @@ Resource managers fill in the gap between the tasks and components by implementi
 >The second aspect is adaptability. The robot could be upgraded while deployed (new data processing resources added, etc.) or some parts of it may break down. In order to adapt to new conditions the robot must be reconfigured, and yes, that means starting and stopping resources.
 
 ***"What tools can I use right now?"***
->TeMoto comes out-of-the-box with
+>From resource management's perspective, TeMoto comes out-of-the-box with:
 >
 >* **Process Manager**: A ROS node, which can dynamically invoke programs, including ROS executables, ROS launch files and regular executables. Running programs are then monitored for process failures (via segmentation faults, unexpected shutdowns, etc), which are reported to the consumers of the failed resource.
 >
@@ -30,14 +30,16 @@ Resource managers fill in the gap between the tasks and components by implementi
 >
 >* **Context Manager**: Context Manager maintains a model of the world as hierarchical relations between maps and world objects in a tree structure. The world model is shared with other robots (other instances of Context Manager) via RIS, allowing to build and utilize a common world model in collaborative tasks.
 
-## Inside a resource manager
+<p align="center">
+  <img src="figures/robot.gif" alt="Enabling features" class="center" width="30%"/>
+</p>
 
-TODO
+## Technical example
 
-To illustrate the need for an RR, consider an example scenario (Fig. {fig:rr_example}) where a user-defined action requests a resource} (filtered camera image) composed of multiple sub-resources: a camera and filter algorithm. In this example, two resource managers are implemented: the Component Manager and the Processs Manager. The former maintains the knowledge about sensors, algorithms, etc., and their combinations. The latter can start, stop, and monitor OS processes on request (see Table \ref{tab:t_available_tools for a more detailed description). First, the action (Action\_1 in Fig. {fig:rr_example) requests for the filtered camera (Fig. {fig:rr_examplea) from Component Manager, which knows that this resource consists of two sub-resources. Hence the Component Manager requests the Process manager to start the camera and the filter processes (ROS nodes). Next, another action (Action\_2 in Fig. {fig:rr_example) independently requests for the same filtered camera stream (Fig. {fig:rr_exampleb), but since this resource has already been allocated, the Component Manager can return the same response as for the Action\_1 and track that two clients are consuming this resource. Finally, the camera fails unexpectedly and all consumers of this resource are notified (Fig. {fig:rr_examplec), which in this case is just the Component Manager. The Component Manager on the other hand knows that Action\_1 and Action\_2 consume a resource that depends on this failed sub-resource and thus notifies them. It is up to Action\_1 and Action\_2 to implement a suitable response behavior (either terminate, ask for an alternative, invoke any other routines, etc.).
+Consider a scenario (Fig. 1) where a user-defined action requests a resource (filtered camera image) composed of multiple sub-resources: a camera and filter algorithm. In this example, two resource managers are implemented: the Component Manager and the Processs Manager. The former maintains the knowledge about sensors, algorithms, etc., and their combinations. The latter can start, stop, and monitor OS processes on request. First, the action (Action_1 in Fig. 1) requests for the filtered camera (Fig. 1a) from Component Manager, which knows that this resource consists of two sub-resources. Hence the Component Manager requests the Process manager to start the camera and the filter processes (ROS nodes). Next, another action (Action_2 in Fig. 1) independently requests for the same filtered camera stream (Fig. 1b), but since this resource has already been allocated, the Component Manager can return the same response as for the Action_1 and track that two clients are consuming this resource. Finally, the camera fails unexpectedly and all consumers of this resource are notified (Fig. 1c), which in this case is just the Component Manager. The Component Manager on the other hand knows that Action_1 and Action_2 consume a resource that depends on this failed sub-resource and thus notifies them. It is up to Action_1 and Action_2 to implement a suitable response behavior (either terminate, ask for an alternative, invoke any other routines, etc.).
 
 <p align="center">
   <img src="figures/temoto_overview_3_resource_management_1.png" alt="Enabling features" class="center" width="90%"/>
 </p>
 
->**Figure 1:** An example scenario demonstrating the recurring challenges (allocation, dependency and status info management) that RR solves. Action_1 requests a resource (filtered camera) that is composed of multiple sub-resources, a camera and a filter algorithm (a). Action_2 independently from Action_1 requests also for the same filtered camera resource without causing another allocation of the sub-resources (b). A sub-resource failure is reported to all consumers in the dependency chain (c)
+>**Figure 1:** An example scenario demonstrating the recurring challenges (allocation, dependency and status info management) that RR solves. Action_1 requests a resource (filtered camera) that is composed of multiple sub-resources, a camera and a filter algorithm (a). Action_2 independently from Action_1 requests also for the same filtered camera resource without causing another allocation of the sub-resources (b). A sub-resource failure is reported to all consumers in the dependency chain (c).
