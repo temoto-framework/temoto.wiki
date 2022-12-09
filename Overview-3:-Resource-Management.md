@@ -43,3 +43,21 @@ Consider a scenario (Fig. 1) where a user-defined action requests a resource (fi
 </p>
 
 >**Figure 1:** An example scenario demonstrating the recurring challenges (allocation, dependency and status info management) that RR solves. Action_1 requests a resource (filtered camera) that is composed of multiple sub-resources, a camera and a filter algorithm (a). Action_2 independently from Action_1 requests also for the same filtered camera resource without causing another allocation of the sub-resources (b). A sub-resource failure is reported to all consumers in the dependency chain (c).
+
+## Using a resource manager in your application
+
+All resource managers are structurally very similar, that is, all resource managers are implemented as ROS nodes and thus are accessed via ROS messages and services. Each resource manager has also an Interface, which provides the user a simplified API for sending resurce requests to the managers (Fig. 2).
+
+<p align="center">
+  <img src="figures/temoto_overview_3_resource_management_2.png" alt="Enabling features" class="center" width="65%"/>
+</p>
+
+>**Figure 2**
+
+Fig. 3 illustrates the idea of accessing different resource managers through respective manager interfaces.
+
+<p align="center">
+  <img src="figures/temoto_overview_3_resource_management_3.png" alt="Enabling features" class="center" width="65%"/>
+</p>
+
+>**Figure 3**
