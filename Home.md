@@ -22,9 +22,9 @@
 
 ### Journal Papers
 
->R. Valner, V. Vunder, A. Aabloo, M. Pryor and K. Kruusamäe, "***TeMoto: A Software Framework for Adaptive and Dependable Robotic Autonomy With Dynamic Resource Management***," in IEEE Access, vol. 10, pp. 51889-51907, 2022, doi: 10.1109/ACCESS.2022.3173647. ([paper](https://doi.org/10.1109/ACCESS.2022.3173647), [demo materials](https://github.com/temoto-framework-demos/temoto_architecture_demos))
+>R. Valner, V. Vunder, A. Aabloo, M. Pryor and K. Kruusamäe, "***TeMoto: A Software Framework for Adaptive and Dependable Robotic Autonomy With Dynamic Resource Management***," in IEEE Access, vol. 10, pp. 51889-51907, 2022, doi: 10.1109/ACCESS.2022.3173647. ([paper](https://doi.org/10.1109/ACCESS.2022.3173647); video demos [[1]](https://youtu.be/4AxX6-BUUlw), [[2]](https://youtu.be/DgODvDsWBcY), [[3]](https://youtu.be/Lze2jsyeN74); [demo materials](https://github.com/temoto-framework-demos/temoto_architecture_demos))
 
->R. Valner, S. Wanna, K. Kruusamäe, and M. Pryor, "***Unified Meaning Representation Format (UMRF) - A Task Description and Execution Formalism for HRI***," in Journal of Human-Robot Interaction. 11, 4, Article 38, 2022, doi: 10.1145/3522580. ([paper](https://doi.org/10.1145/3522580), [demo materials](https://github.com/temoto-framework-demos/temoto_umrf_demos))
+>R. Valner, S. Wanna, K. Kruusamäe, and M. Pryor, "***Unified Meaning Representation Format (UMRF) - A Task Description and Execution Formalism for HRI***," in Journal of Human-Robot Interaction. 11, 4, Article 38, 2022, doi: 10.1145/3522580. ([paper](https://doi.org/10.1145/3522580); video demos [[1]](https://youtu.be/HlAXOsRd0EY), [[2]](https://youtu.be/8OoKeLxR5nU), [[3]](https://youtu.be/sz1RoZ1Sylk); [demo materials](https://github.com/temoto-framework-demos/temoto_umrf_demos))
 
 ### Conference Presentations
 
@@ -38,11 +38,11 @@
 
 ### Theses
 
->A. Kustavus, "***Design and Implementation of a Generalized Resource Management Architecture in the TeMoto Software Framework***," MSc thesis, University of Tartu, 2021. ([thesis](http://hdl.handle.net/10062/72651))
+>A. Kustavus, "***Design and Implementation of a Generalized Resource Management Architecture in the TeMoto Software Framework***," MSc thesis, University of Tartu, 2021. ([thesis](http://hdl.handle.net/10062/72651), [video demo](https://www.youtube.com/watch?v=ATy63GZ-R8A))
 
->F. P. Gil, "***Implementation of Robot Manager Subsystem for TeMoto Software Framework***," MSc thesis, University of Tartu, 2020. ([thesis](http://hdl.handle.net/10062/72112))
+>F. P. Gil, "***Implementation of Robot Manager Subsystem for TeMoto Software Framework***," MSc thesis, University of Tartu, 2020. ([thesis](http://hdl.handle.net/10062/72112), [video demo](https://youtu.be/BW8uhWVDYA8))
 
->M. Pihlap, "***Multi-robot collaboration functionalities for robot software development framework TeMoto***," BSc thesis, University of Tartu, 2019. ([thesis](http://hdl.handle.net/10062/64292))
+>M. Pihlap, "***Multi-robot collaboration functionalities for robot software development framework TeMoto***," BSc thesis, University of Tartu, 2019. ([thesis](http://hdl.handle.net/10062/64292), [video demo](https://youtu.be/FsC-puN8q9w))
 
 <p align="center">
   <img src="figures/logos.png" alt="TeMoto" class="center" width="80%"/>

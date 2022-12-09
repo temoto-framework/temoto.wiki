@@ -23,7 +23,7 @@ It is often optimal to distribute the task between multiple robots for wider are
   <img src="figures/temoto_overview_2_task_management_3.png" alt="Enabling features" class="center" width="60%"/>
 </p>
 
->**Figure 3:** Autonomous object delivery task achieved by combining a mobile base and a static manipulator.
+>**Figure 3:** Autonomous object delivery task achieved by combining a mobile base and a static manipulator. ([video demo](https://www.youtube.com/watch?v=Lze2jsyeN74))
 
 <br></br>
 
