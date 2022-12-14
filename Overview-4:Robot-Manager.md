@@ -17,7 +17,7 @@ Each of these behaviors are strictly associated with a driver, which starts up t
 TRM was designed to integrate the control of the main robotic components and provide the application developer a unified structure for controlling a robot as a whole unit rather than controlling each feature separately. In order to let TRM know the capabilities of a robot, they need to be listed in a robot description file. For instance, a mobila base will contain just navigation feature whereas a mobile manipulator will have a manipulation, navigation and gripper feature listed on the robot description. Note that in case of a multi-robot system, it is required to include a robot definition with different robot_name for each robot, even if the hardware is the same (in the case of homogeneous MRS).
 
 <p align="center">
-  <img src="figures/temoto_overview_4_robot_features.png" alt="Enabling features" class="center" width="60%"/>
+  <img src="figures/temoto_overview_4_robot_features.png" alt="Enabling features" class="center" width="40%"/>
 </p>
 
 >**Figure 1:** Robot features described in a robot description yaml file.
@@ -27,6 +27,7 @@ All of the information related to the robots, are outlined in a robot descriptio
 The robot description describes all elements of the robot and provides TRM the necessary information to know how to access each resource.
 
 ***"Manipulation feature"***
+
 TRM makes use of the MoveIt! package for controlling manipulators, hence the controller in
 the robot description YAML outlines the settings for the move_group node
 
@@ -82,17 +83,17 @@ Robots:
 
 # Robot Manager Interface
 
+
 The Robot Manager Interface or RMI provides a bridge to users or other applications to access the functionalities of Temoto Robot Manager. Its main objective is to simplify the use of TRM via providing a C++ based API.
 
 
 # Tutorial: 
 
-
-
 =======================
 In order to use TeMoto Robot Manager within TeMoto, don't forget to run the node 
-You can add the following lines to your temoto.launch file
+You can add the following lines to your temoto.launch file:
 
+``` bash
 <arg name="robot_config_base_path" default="$(find my_temoto_config)/config" />
 
 <node name="temoto_robot_manager" 
@@ -101,9 +102,33 @@ You can add the following lines to your temoto.launch file
           output="screen" 
           respawn="$(arg respawn_nodes)"
           args="--config-base-path $(arg robot_config_base_path)"/>
+```
 
-CMakeList.txt
-temoto_robot_manager
+Include the temoto_robot_manager in the find_package section of the CMakeList.txt
 
-Add to the package.xml 
-  <depend>temoto_robot_manager</depend>
+Add the dependency to the package.xml
+<depend>temoto_robot_manager</depend>
+
+now you can include the header 
+#include "temoto_robot_manager/robot_manager_interface.h"
+
+
+======================
+
+
+# Run the Demo
+
+In order to run the demo, make sure you have the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package in your catkin workspace 
+
+Start TeMoto 
+``` bash
+roslaunch my_temoto_config temoto_husky.launch temoto_namespace:=husky
+```
+
+Run the node that uses the RMI to command the robot. 
+``` bash
+rosrun my_temoto_config rmi_command_robot __ns:=husky
+```
+
+This node creates a RMI object, that provides a simplified API for communicating with the Robot Manager. 
+The first step is to initialize the robot, which basically launches th drivers and controllers defined on the robot_description.yaml file, then it sends a goal pose for the mobile base, and once the robot reaches the goal, the node commands the arm to move to a target pose. At the end, the process manager unloads all of the resources.
