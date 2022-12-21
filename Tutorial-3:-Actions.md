@@ -46,7 +46,7 @@ The UMRF is now done (end result shown in Fig. 4).
   <img src="figures/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="500"/>
 </p> 
 
->**Figure 3:**  UMRF Editor tab
+>**Figure 3:**  UMRF Editor Adding parameters
 
 <p align="center">
   <img src="figures/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="500"/>
@@ -59,7 +59,7 @@ The UMRF is now done (end result shown in Fig. 4).
 
 Go to the *"Generate Actions"* tab (depicted in Fig. 5).
 
-* Name the action via *"Action Package Name"* field. The names are automatically forced to follow the `ROS package naming convention <http://www.ros.org/reps/rep-0144.html>`_. So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action.
+* Name the action via *"Action Package Name"* field. The names are automatically forced to follow the [ROS package naming convention](http://www.ros.org/reps/rep-0144.html). So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action.
 * Since this tutorial assumes that the Action Assistant was opened via TeMoto workspace (see the first step in this tutorial), then the directory where the action will be generated is automatically set. If that's not the case then select the directory where the action package is generated.
 * Generate the package by clicking the *"Generate"* button.
 
@@ -238,7 +238,7 @@ There are two ways to insert actions to the UMRF Graph:
   <img src="figures/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
 </p> 
 
->**Figure 6:**  UMRF Graph
+>**Figure 6:** Add action to UMRF Graph
 
 ### 6.2) Add an existing action 
 
@@ -248,5 +248,5 @@ There are two ways to insert actions to the UMRF Graph:
   <img src="figures/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
 </p> 
 
->**Figure 7:**  UMRF Graph
+>**Figure 7:** UMRF Graph
 
