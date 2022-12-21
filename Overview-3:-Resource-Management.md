@@ -52,12 +52,10 @@ All resource managers are structurally very similar, that is, all resource manag
   <img src="figures/temoto_overview_3_resource_management_2.png" alt="Enabling features" class="center" width="65%"/>
 </p>
 
->**Figure 2**
-
-Fig. 3 illustrates the idea of accessing different resource managers through respective manager interfaces.
+>**Figure 2** Illustrates the idea of accessing different resource managers through respective manager interfaces.
 
 <p align="center">
   <img src="figures/temoto_overview_3_resource_management_3.png" alt="Enabling features" class="center" width="65%"/>
 </p>
 
->**Figure 3**
+>**Figure 3** 
