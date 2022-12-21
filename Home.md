@@ -12,9 +12,9 @@
 * [[Resource Management|Overview 3: Resource Management]]
 
 ## Tutorials
-* [[Installing TeMoto|Tutorial 1: Installation]]
-* [[Getting Started|Tutorial 2: Getting Started]]
-* [[Creating Actions and UMRF Graphs|Tutorial 3: Actions]]
+* [[Install TeMoto|Tutorial 1: Installation]]
+* [[Create a TeMoto Config|Tutorial 2: TeMoto Config]]
+* [[Create Actions and UMRF Graphs|Tutorial 3: Actions]]
 
 <br></br>
 
