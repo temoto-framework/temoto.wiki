@@ -46,16 +46,16 @@ Consider a scenario (Fig. 1) where a user-defined action requests a resource (fi
 
 ## Using a resource manager in your application
 
-All resource managers are structurally very similar, that is, all resource managers are implemented as ROS nodes and thus are accessed via ROS messages and services. Each resource manager has also an Interface, which provides the user a simplified API for sending resurce requests to the managers (Fig. 2).
+All resource managers are structurally very similar, that is, all resource managers are implemented as ROS nodes and thus are accessed via ROS messages and services. Each resource manager has also an Interface, which provides the user a simplified API for sending resource requests to the managers (Fig. 2).
 
 <p align="center">
   <img src="figures/temoto_overview_3_resource_management_2.png" alt="Enabling features" class="center" width="65%"/>
 </p>
 
->**Figure 2** Illustrates the idea of accessing different resource managers through respective manager interfaces.
+>**Figure 2** Representation of a manager with its interface 
 
 <p align="center">
   <img src="figures/temoto_overview_3_resource_management_3.png" alt="Enabling features" class="center" width="65%"/>
 </p>
 
->**Figure 3** 
+>**Figure 3** Illustrates the idea of accessing different resource managers through respective manager interfaces.
