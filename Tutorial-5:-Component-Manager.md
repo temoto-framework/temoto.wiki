@@ -1,4 +1,4 @@
-# Componenet Manager
+# Component Manager
 
 ## Demo 1 
 Access a component resource using a regular ROS node and the Componenet Manager Interface. 
@@ -17,16 +17,14 @@ roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 rosrun my_temoto_config component_manager_client __ns:=my_temoto
 ```
 
-The component_manager_client is a node with a CMI object that can communicate with the Compoenent Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the respurce.
+The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the respurce.
 
-You can list the rostopic 
+Once the node is running, you should be able to see the topics related to the usb cam among there are:
+/my_temoto/usb_cam/camera_info
+/my_temoto/usb_cam/image_raw
+/my_temoto/usb_cam/image_raw/compressed
 
-you should be able to see a list with all of the topics among there are:
-/my_temoto_config/usb_cam/camera_info
-/my_temoto_config/usb_cam/image_raw
-/my_temoto_config/usb_cam/image_raw/compressed
-
-Or you can visualize it using rqt, visualize topic and put the /my_temoto_config/usb_cam/image_raw 
+Or you can visualize it using rqt, visualize topic and put the /my_temoto/usb_cam/image_raw 
 
 Task: Replicate the same demo using a TeMoto Action. You should be able to load a resource (usb_cam) using the component manager interface. 
 Launch TeMoto and trigger the TeMoto action you just created.
@@ -37,7 +35,7 @@ Launch TeMoto and trigger the TeMoto action you just created.
 Pipe management is the second main feature of the Component Manager. Pipes are composed of segments, i.e., components, that sequentially pass data from one segment to another. For example Figure 2. depicts a pipe which tracks objects based on filtered video data. 
 
 <p align="center">
-  <img src="docs/component_manager_pipe_example.png" alt="" class="center" width="500"/>
+  <img src="figures/component_manager_pipe_example.png" alt="" class="center" width="500"/>
 </p>
 
 The pipes are described via `pipes.yaml` which has the following structure:
