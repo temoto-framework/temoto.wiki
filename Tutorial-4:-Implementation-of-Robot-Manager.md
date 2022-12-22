@@ -48,26 +48,23 @@ The first step is to initialize the robot, which basically launches the drivers 
 
 Start TeMoto 
 ``` bash
-roslaunch husky_temoto_config temoto_husky.launch temoto_namespace:=husky
+roslaunch my_temoto_config temoto_husky.launch temoto_namespace:=my_temoto
 ```
 
 Run the node that uses the RMI to command the robot. 
 ``` bash
-rosrun husky_temoto_config rmi_command_robot __ns:=husky
+rosrun my_temoto_config rmi_command_robot __ns:=my_temoto
 ```
 
 
 # Demo 2: Run the Husky autonomous navigation example
-For this demo, we have two actors: the Operator and husky. Thus we need to launch them both in separate terminals (doesn't matter which is launched first).
 
-Launch husky:
-```bash
-roslaunch husky_temoto_config temoto_husky.launch temoto_namespace:=vaultbot
-```
+For this demo we are gonna trigger a UMRF graph that contains three navigation actions in a loop (same action with diferent input parameters).
 
-Launch Operator:
+
+Launch TeMoto:
 ```bash
-roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
+roslaunch my_temoto_config temoto_husky.launch temoto_namespace:=my_temoto
 ```
 
 Now let's invoke an UMRF graph (combines TeMoto actions to a graph) which orchestrates our navigation behavior. First open another terminal and go to the umrf graphs directory
@@ -75,7 +72,7 @@ Now let's invoke an UMRF graph (combines TeMoto actions to a graph) which orches
 roscd my_temoto_config/../umrf_graphs
 ```
 
-Run an action that initializes the husky:
+Run an action that initializes the robot:
 ```bash
 rosrun temoto_action_engine parser_node vaultbot_initialize.umrfg.json my_temoto
 ```
@@ -92,9 +89,3 @@ rostopic pub /broadcast_stop_umrf_graph temoto_action_engine/BroadcastStopUmrfGr
 targets:
 - 'my_temoto'"
 ```
-
-
-Note that TeMoto can control resources that are situated on separate physical machines, TRM can
-redirect requests to remote TRM. This implementation allows users to command different
-robots, simply by changing the name of the robot in the argument of the methods to
-command a different unit either locally or remotely.
