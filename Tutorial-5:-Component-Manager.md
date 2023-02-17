@@ -100,7 +100,7 @@ The [`components.yaml`](https://github.com/temoto-framework-demos/temoto_tutoria
 Try the thing out by first:
 
 ```bash
-roslaunch operator_temoto_config temoto.launch
+roslaunch my_temoto_config temoto.launch
 ```
 and then:
 
