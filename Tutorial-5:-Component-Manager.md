@@ -100,12 +100,12 @@ The [`components.yaml`](https://github.com/temoto-framework-demos/temoto_tutoria
 Try the thing out by first:
 
 ```bash
-roslaunch my_temoto_config temoto.launch
+roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 ```
 and then:
 
 ```bash
-roslaunch ta_component_pipe_test invoke_action.launch wake_word:=operator
+roslaunch ta_component_pipe_test invoke_action.launch wake_word:=my_temoto
 ```
 
 This action is programmed to run for 20 seconds and then it shuts down. While it runs check the `rosnode list` and `rostopic list` to see how pipes are assembled via ROS topics.
