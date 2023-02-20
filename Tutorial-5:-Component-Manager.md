@@ -20,11 +20,15 @@ rosrun my_temoto_config component_manager_client __ns:=my_temoto
 The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the resource.
 
 Once the node is running, you should be able to see the topics related to the usb cam among there are:
-/my_temoto/usb_cam/camera_info
-/my_temoto/usb_cam/image_raw
-/my_temoto/usb_cam/image_raw/compressed
+* /my_temoto/usb_cam/camera_info
+* /my_temoto/usb_cam/image_raw
+* /my_temoto/usb_cam/image_raw/compressed
 
-Or you can visualize it using rqt, visualize topic and put the /my_temoto/usb_cam/image_raw 
+Or you can visualize it using rqt:
+``` bash
+rqt
+```
+Open the Plugins/Visualization/image view tab and select the `/my_temoto/usb_cam/image_raw` topic.
 
 Task: Replicate the same demo using a TeMoto Action. You should be able to load a resource (usb_cam) using the component manager interface. 
 Launch TeMoto and trigger the TeMoto action you just created.
