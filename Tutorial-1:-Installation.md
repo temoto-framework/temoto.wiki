@@ -14,13 +14,13 @@ You can skip this part if you already have ROS and catkin workspace set up.
 **2) git clone temoto repository:**
 
 ``` bash
-cd your_catkin_ws_dir/src
+cd <your_catkin_ws_dir>/src
 git clone --recursive https://github.com/temoto-framework/temoto.git
 ```
 
 **3) Build your catkin workspace:**
 
 ``` bash
-cd your_catkin_ws_dir
+cd <your_catkin_ws_dir>
 catkin build  
 ```

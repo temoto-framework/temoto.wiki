@@ -1,15 +1,15 @@
 Note: This tutorial assumes that you are familiar with the concept of Actions and UMRFs in TeMoto. 
 
-The basis for an action can be easily generated via TeMoto Action Assistant. Since the structure of an action is defined by its UMRF, the TeMoto Action Assistant provides the graphical interface for creating an UMRF. Once you are happy with the UMRF, a basis for action implementation package is generated, incuding a c++ source file.
+The basis for an action can be easily generated via TeMoto Action Assistant. Since the structure of an action is defined by its UMRF, the TeMoto Action Assistant provides the graphical interface for creating an UMRF. Once you are happy with the UMRF, a basis for action implementation package is generated, incuding a c++ source file. Each action is implemented as a ROS package.
 
-How to create a Temoto Action
+Create a Temoto Action
 =================
 
-## 1) Launch the TeMoto action assitant gui
+## 1) Launch the TeMoto action assitant GUI
 
 
 ``` bash
-roslaunch <name_of_your_temoto_namespace> action_assistant.launch
+roslaunch <my_temoto_config> action_assistant.launch
 ```
 This should bring up the start screen of the action assistant, depicted in Fig. 1. 
 
@@ -56,10 +56,9 @@ The UMRF is now done (end result shown in Fig. 4).
 
 ## 3) Generate the action package
 
-
 Go to the *"Generate Actions"* tab (depicted in Fig. 5).
 
-* Name the action via *"Action Package Name"* field. The names are automatically forced to follow the [ROS package naming convention](http://www.ros.org/reps/rep-0144.html). So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action.
+<!-- * Name the action via *"Action Package Name"* field. The names are automatically forced to follow the [ROS package naming convention](http://www.ros.org/reps/rep-0144.html). So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action. -->
 * Since this tutorial assumes that the Action Assistant was opened via TeMoto workspace (see the first step in this tutorial), then the directory where the action will be generated is automatically set. If that's not the case then select the directory where the action package is generated.
 * Generate the package by clicking the *"Generate"* button.
 
@@ -167,17 +166,19 @@ and replace it with code that adds up the numbers and puts the result to the out
 
 ``` bash
    #In one terminal, run TeMoto 
-   roslaunch <your_temoto_workspace> temoto.launch temoto_namespace:=<temoto_namespace>
+   roslaunch <my_temoto_config> temoto.launch
 ```
-Use another Termianl to invoke the action. Note that the wake_word must match the temoto_namespace defined when launched TeMoto
+Use another terminal to invoke the action.
+>***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [[Tutorial 2: "TeMoto Config"|Tutorial 3: TeMoto Config]] for more details).*
+
 ``` bash
-   roslaunch ta_add_numbers invoke_action.launch wake_word:=<temoto_namespace>
+   roslaunch ta_add_numbers invoke_action.launch wake_word:=<my_temoto_config>
 ```
 
 If you followed this tutorial step-by-step, then you should see this in the terminal output:
 
 ``` terminal
-   [operator/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
+   [my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
 ```
 
 You can change the input values (denoted as ``pvf_value``) by modifying the `test/<name_temoto_action>.umrfg.json` under your action package root folder like so:
@@ -210,23 +211,19 @@ You can change the input values (denoted as ``pvf_value``) by modifying the `tes
 and terminal output should contain:
 
 ``` terminal
-    [operator/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
+    [my_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
     [executeUmrfGraph] UMRF graph 'ta_add_numbers' invoked successfully.
-    [operator/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
-    [operator/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
+    [my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
+    [my_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
     [monitoringLoop] Clearing umrf graph 'ta_add_numbers'
 ```
 
 
 ## 6) Create a UMRF Graph
 
-Notice that it is possible to create a UMRF Graph using the action assistant. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle) 
-
+You can also use the Action Assistang for creating UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle). 
 
 In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now. 
-
-
-
 
 
 ### 6.1) Add a new action to the UMRF Editor canvas
