@@ -169,7 +169,7 @@ and replace it with code that adds up the numbers and puts the result to the out
    roslaunch <my_temoto_config> temoto.launch
 ```
 Use another terminal to invoke the action.
->***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [[Tutorial 2: "TeMoto Config"|Tutorial 3: TeMoto Config]] for more details).*
+>***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [[Tutorial 2: "TeMoto Config"|Tutorial 2: TeMoto Config]] for more details).*
 
 ``` bash
    roslaunch ta_add_numbers invoke_action.launch wake_word:=<my_temoto_config>

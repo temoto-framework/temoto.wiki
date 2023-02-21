@@ -1,7 +1,7 @@
 # Component Manager
 
 ## Demo 1 
-Access a component resource using a regular ROS node and the Componenet Manager Interface. 
+Access a component resource using a regular ROS node and the Component Manager Interface. 
 For this demo you need a usb camera and the usb_cam node installed. 
 if you dont have it, run the following command to install it 
 
@@ -17,14 +17,18 @@ roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 rosrun my_temoto_config component_manager_client __ns:=my_temoto
 ```
 
-The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the respurce.
+The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the resource.
 
 Once the node is running, you should be able to see the topics related to the usb cam among there are:
-/my_temoto/usb_cam/camera_info
-/my_temoto/usb_cam/image_raw
-/my_temoto/usb_cam/image_raw/compressed
+* /my_temoto/usb_cam/camera_info
+* /my_temoto/usb_cam/image_raw
+* /my_temoto/usb_cam/image_raw/compressed
 
-Or you can visualize it using rqt, visualize topic and put the /my_temoto/usb_cam/image_raw 
+Or you can visualize it using rqt:
+``` bash
+rqt
+```
+Open the Plugins/Visualization/image view tab and select the `/my_temoto/usb_cam/image_raw` topic.
 
 Task: Replicate the same demo using a TeMoto Action. You should be able to load a resource (usb_cam) using the component manager interface. 
 Launch TeMoto and trigger the TeMoto action you just created.
@@ -93,7 +97,7 @@ ar_tag_tracking:
 
 ## Run an example
 
-This repo contains an example setup for demonstrating components. In this demonstration, three components will be combined into a pipe where each component is subscribing and publishing `std_msgs::string` messages. The output of the final component within the pipe is a sententce, which reads *"The pipe is working like it is supposed to"* and *"The data is flowing properly"*. The point is that each component has added only a part of the sentence, thus demonstrating that the pipe is truly working like a pipeline. 
+This repo contains an example setup for demonstrating components. In this demonstration, three components will be combined into a pipe where each component is subscribing and publishing `std_msgs::string` messages. The output of the final component within the pipe is a sentence, which reads *"The pipe is working like it is supposed to"* and *"The data is flowing properly"*. The point is that each component has added only a part of the sentence, thus demonstrating that the pipe is truly working like a pipeline. 
 
 The [`components.yaml`](https://github.com/temoto-framework-demos/temoto_tutorials/blob/main/my_temoto_config/my_temoto_config/config/components.yaml) contains three component descriptions named "String spammer 0", "String spammer 1" and "String spammer 2". The source code can be found [here](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/my_temoto_config/src). Now the [`pipes.yaml`](https://github.com/temoto-framework-demos/temoto_tutorials/blob/main/my_temoto_config/my_temoto_config/config/pipes.yaml) outlines how these components should be combined. Note that only component and topic types are used and no specific names are mentioned. This allows to dynamically resolve to any alternative if necessary.
 

@@ -8,7 +8,7 @@ Throughout the examples we emulate a situation where we have two actors: the Ope
   <img src="figures/overall_setup_1.png" alt="" class="center" width="380"/>
 </p>
 
-**Loading local resources**: In the upcoming demos below, we invoke all kinds of TeMoto actions which implement a specific behavior we want our system to do. Among those behaviors, we also use the actions to load resources that are needed for a respective behavior. The figure below illustrates how an action utilizes Component Manager (step 1) to invoke a joystick controller (step 3) throgh the Process Manager (step 2).
+**Loading local resources**: In the upcoming demos, we invoke all kinds of TeMoto actions which implement a specific behavior we want our system to do. Among those behaviors, we also use the actions to load resources that are needed for a respective behavior. The figure below illustrates how an action utilizes Component Manager (step 1) to invoke a joystick controller (step 3) through the Process Manager (step 2).
 
 <p align="center">
   <img src="figures/overall_setup_2.png" alt="" class="center" width="480"/>
