@@ -166,13 +166,13 @@ and replace it with code that adds up the numbers and puts the result to the out
 
 ``` bash
    #In one terminal, run TeMoto 
-   roslaunch <my_temoto_config> temoto.launch
+   roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
 ```
 Use another terminal to invoke the action.
 >***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [[Tutorial 2: "TeMoto Config"|Tutorial 2: TeMoto Config]] for more details).*
 
 ``` bash
-   roslaunch ta_add_numbers invoke_action.launch wake_word:=<my_temoto_config>
+   roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
 ```
 
 If you followed this tutorial step-by-step, then you should see this in the terminal output:
