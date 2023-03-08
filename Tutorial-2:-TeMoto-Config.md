@@ -39,7 +39,7 @@ TeMoto config package has following folder structure:
 
 ```
 my_temoto_config/
-|__actions/
+|__temoto_actions/
 |__umrf_graphs/
 |__my_temoto_config/
      |__config/
