@@ -221,7 +221,7 @@ and terminal output should contain:
 
 ## 6) Create a UMRF Graph
 
-You can also use the Action Assistang for creating UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle). 
+You can also use the Action Assistant for creating UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle). 
 
 In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now. 
 
