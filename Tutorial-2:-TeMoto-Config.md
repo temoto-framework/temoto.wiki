@@ -21,7 +21,7 @@ Open a terminal window and type:
 ``` bash
 rosrun temoto_workspace_generator generate_workspace <my_temoto_config> <path>
 ```
-It generates a TeMoto config package with the name <my_temoto_config> at your desired <path>.  
+It generates a TeMoto config package with the name <my_temoto_config> at your desired location.  
 
 Since TeMoto config is a ROS package, the following makes the most sense:
 
