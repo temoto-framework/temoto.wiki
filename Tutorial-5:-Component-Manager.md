@@ -1,5 +1,23 @@
 # Component Manager
 
+Component Manager is designed to maintain information about components and pipes. Components are resources that encompass ROS based programs (nodes/launch files) which provide sensing or data processing functionalities. The description of each component (including published/subscribed topics, package names) is outlined in the `components.yaml` file.
+
+Example of usb camera 
+``` json
+Components:
+- component_name: "Any camera on video_device"
+  component_type: "2d_camera"
+  package_name: "my_temoto_config"
+  executable:  "usb_cam_remappable.launch"
+  output_topics:
+    camera_data: "usb_cam/image_raw"
+    camera_data_compressed: "usb_cam/image_raw/compressed"
+    camera_info: "usb_cam/camera_info"
+  required_parameters:
+    frame_id: "camera_link"
+    video_device: "/dev/video0"
+```
+
 ## Demo 1 
 Access a component resource using a regular ROS node and the Component Manager Interface. 
 For this demo you need a usb camera and the usb_cam node installed. 

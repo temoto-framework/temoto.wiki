@@ -19,6 +19,7 @@ This should bring up the start screen of the action assistant, depicted in Fig. 
 
 >**Figure 1:** Start screen of the TeMoto Action Assistant
  
+Click on *"Create New TeMoto Action Package"*.
 
 ## 2) Create your UMRF
 
@@ -34,19 +35,26 @@ Go to the *"UMRF Editor"* tab (depicted in Fig. 2). This tab consists of 2 main 
 
 >**Figure 2:**  UMRF Editor tab
 
-* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add numbers"* 
-* Add new input parameter by right-clicking on the "Input Parameters" item and selecting "Add new parameter".
-* Select the newly created parameter and change it's name to *"input_1"* and it's type to *"number"*.
-* Add another input parameter and change it's name to *"input_2"* and it's type to *"number"*.
-* Add an output parameter change it's name to *"output_1"* and it's type to *"number"*.
+Each action is represented with an interactive circle in the canvas, that you can drag $ drop, or simply select to change its parameters in the Item Editor section. 
 
-The UMRF is now done (end result shown in Fig. 4).
+* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add_numbers"* 
+* Add new input parameter by right-clicking on the "Input Parameters" item and selecting *"ADD parameter"*.
 
 <p align="center">
   <img src="figures/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="500"/>
 </p> 
 
 >**Figure 3:**  UMRF Editor Adding parameters
+
+There is a dropdown menu with a list of pre-defined parameters that you can use, or it is also possible to create your own parameter structure in the custom tab. For now, select *"my_number (number)"* and click *"ok"*.
+
+* Select the newly created parameter and change it's name to *"input_1"* and make sure the type is *"number"*.
+* Add another input parameter and change it's name to *"input_2"* and it's type to *"number"*.
+* Add an output parameter change it's name to *"output_1"* and it's type to *"number"*.
+
+The UMRF is now done (end result shown in Fig. 4).
+
+
 
 <p align="center">
   <img src="figures/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="500"/>
@@ -56,7 +64,7 @@ The UMRF is now done (end result shown in Fig. 4).
 
 ## 3) Generate the action package
 
-Go to the *"Generate Actions"* tab (depicted in Fig. 5).
+Go to the *"Generate Actions"*  tab (depicted in Fig. 5).
 
 <!-- * Name the action via *"Action Package Name"* field. The names are automatically forced to follow the [ROS package naming convention](http://www.ros.org/reps/rep-0144.html). So don't be surprised if you cannot use capital letters and whitespaces. Additionally, a prefix of *"ta_"* is added, which stands for TeMoto Action. -->
 * Since this tutorial assumes that the Action Assistant was opened via TeMoto workspace (see the first step in this tutorial), then the directory where the action will be generated is automatically set. If that's not the case then select the directory where the action package is generated.
@@ -74,7 +82,7 @@ Go to the *"Generate Actions"* tab (depicted in Fig. 5).
 Now navigate to the generated package and open the `action` source file with your favorite editor. For example:
 
 ``` bash
-    cd YOUR_TEMOTO_WORKSPACE/actions/ta_add_numbers/src
+    cd YOUR_TEMOTO_WORKSPACE/temoto_actions/ta_add_numbers/src
     gedit ta_add_numbers.cpp
 ```
 
@@ -175,7 +183,7 @@ Use another terminal to invoke the action.
    roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
 ```
 
-If you followed this tutorial step-by-step, then you should see this in the terminal output:
+If you followed this tutorial step-by-step, then you should see this in the original terminal from within which TeMoto was launched:
 
 ``` terminal
    [my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
@@ -223,14 +231,13 @@ and terminal output should contain:
 
 You can also use the Action Assistant for creating UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycle). 
 
-In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now. 
-
 
 ### 6.1) Add a new action to the UMRF Editor canvas
 
 There are two ways to insert actions to the UMRF Graph: 
 1) Right click on the UMRF Editor canvas and press ADD Action
 2) Type a description on the Graph description field, then highlight the description and right click *Annotate as action*
+
 <p align="center">
   <img src="figures/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
 </p> 
@@ -246,4 +253,15 @@ There are two ways to insert actions to the UMRF Graph:
 </p> 
 
 >**Figure 7:** UMRF Graph
+
+In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now. 
+
+Once you finish the graph, hit the generate button under the *"Generate Actions"* tab, which creates a json file in the umrf_graphs folder. 
+
+*** Note: For testing purposes: Fill the input parameters in the *".umrfg.json"* file and run the graph using the following command:
+
+``` bash
+rosrun temoto_action_engine parser_node <path_to_umrfg.json> <temoto_namespace>
+```
+
 

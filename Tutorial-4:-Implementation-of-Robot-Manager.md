@@ -1,8 +1,9 @@
 
 # Tutorial: 
+Note: This tutorial assumes that you are familiar with the concept of TeMoto Robot Manager and Robot Manager Interface. See [[Overview 4: "Robot Manager"|Overview 4: Robot Manager]] for more information.
 
-In order to use TeMoto Robot Manager subsystem within TeMoto, don't forget to run the temoto_robot_manager node. 
-* Add the following lines to your temoto.launch file:
+In order to use TeMoto Robot Manager subsystem within TeMoto, you need to run the temoto_robot_manager node. 
+* Make sure you have the following lines in your temoto.launch file:
 
 ``` bash
 <arg name="robot_config_base_path" default="$(find my_temoto_config)/config" />
@@ -22,24 +23,26 @@ Note that the robot_config_base_path points to the config folder that holds the 
 ```bash
 <depend>temoto_robot_manager</depend>
 ```
-* Now you can include the header 
+* To use the Robot Manager Interface either in a regular ROS c++ Node or in a TeMoto action, include the following header
 
 ```c++
 #include "temoto_robot_manager/robot_manager_interface.h"
 ```
 
-* Create a Robot Manager Interface Object
+* To create a Robot Manager Interface Object
 
 ```c++
 temoto_robot_manager::RobotManagerInterface rmi_;
 rmi_.initialize();
 ```
-Now you should be able to either initialize or command a robot using the Robot Manager Interface. 
+Now you should be able to either initialize or command a robot using the RMI. 
 
 
 # Demo 1: Using Robot Manager Interface (ROS Node)
 
-In order to run the demo, make sure you have the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package in your catkin workspace.
+In order to run the demo, make sure you have the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package in your catkin workspace. 
+
+> ***Note**: In previos tutorials, we created a *"my_temoto_config"* package from scratch to understand the structure of the TeMoto config. You can now delete/replace it with the one provided on the TeMoto Tutorials repository, which contains a set of TeMoto actions to control a robot.*
 
 This demo launches a dual arm mobile manipulator (husky robot), that provides a navigation and manipulation funtionalities, and by using a regular ROS node with the RMI, we can load and command the robot.
 
@@ -83,7 +86,7 @@ After husky Gazebo sim has been successfully loaded, make it navigate through 3 
 rosrun temoto_action_engine parser_node vaultbot_nav_cycle.umrfg.json my_temoto
 ```
 
-In order to stop the navigation grap, run:
+In order to stop the navigation graph, run:
 ```bash
 rostopic pub /broadcast_stop_umrf_graph temoto_action_engine/BroadcastStopUmrfGraph "umrf_graph_name: 'vaultbot_nav_cycle'
 targets:
