@@ -12,7 +12,7 @@ Resource managers fill in the gap between the tasks and components by implementi
 >A resource can be anything that is needed to perform a task. All components, e.g., cameras, LIDARs, manipulators, data processing algorithms, can be viewed as resources. A resource can be composed of subresources. For example, a whole robot can be a single resource, composed of aforementioned components as sub-resources.
 
 ***"What does the management imply?"***
->In short, managing means starting and stopping resources whenever necessary. Such management also involves "bookkeeping" to have an overview of how many consumers are using the resource and/or which sub-resurces the resource is consuming itself.
+>In short, managing means starting and stopping resources whenever necessary. Such management also involves "bookkeeping" to have an overview of how many consumers are using the resource and/or which sub-resources the resource is consuming itself.
 
 ***"Why manage the resources?"***
 >There are two reasons for that: energy/computation conservation and adaptability ([video demo](https://www.youtube.com/watch?v=4AxX6-BUUlw)). First, deployed robots are constrained by their computational and energy capacity. The less power they consume, the longer they go, the less idling processes they have, the more CPU and memory is available. Thus, instead of having all components initialized, especially all sensors, while only a portion of them is used at a time is unsurprisingly wasteful. Initialize and use them when actually required.
