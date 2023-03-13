@@ -3,7 +3,7 @@
 Component Manager is designed to maintain information about components and pipes. Components are resources that encompass ROS based programs (nodes/launch files) which provide sensing or data processing functionalities. The description of each component (including published/subscribed topics, package names) is outlined in the `components.yaml` file.
 
 Example of usb camera 
-``` json
+``` yaml
 Components:
 - component_name: "Any camera on video_device"
   component_type: "2d_camera"
