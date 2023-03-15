@@ -1,19 +1,22 @@
 
-# Tutorial: 
-Note: This tutorial assumes that you are familiar with the concept of TeMoto Robot Manager and Robot Manager Interface. See [[Overview 4: "Robot Manager"|Overview 4: Robot Manager]] for more information.
+> ***Note**: This tutorial assumes that you are familiar with the concept of TeMoto Robot Manager and Robot Manager Interface. See [[Overview 4: "Robot Manager"|Overview 4: Robot Manager]] for more information.*
+
+> ***Note**: All examples shown in this tutorial can be found and replicated via [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) repository.*
+
+---
 
 In order to use TeMoto Robot Manager subsystem within TeMoto, you need to run the temoto_robot_manager node. 
 * Make sure you have the following lines in your temoto.launch file:
 
-``` bash
+``` xml
 <arg name="robot_config_base_path" default="$(find my_temoto_config)/config" />
 
 <node name="temoto_robot_manager" 
-          pkg="temoto_robot_manager" 
-          type="temoto_robot_manager" 
-          output="screen" 
-          respawn="$(arg respawn_nodes)"
-          args="--config-base-path $(arg robot_config_base_path)"/>
+      pkg="temoto_robot_manager" 
+      type="temoto_robot_manager" 
+      output="screen" 
+      respawn="$(arg respawn_nodes)"
+      args="--config-base-path $(arg robot_config_base_path)"/>
 ```
 Note that the robot_config_base_path points to the config folder that holds the robot_description.yaml file. 
 

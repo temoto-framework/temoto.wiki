@@ -1,4 +1,4 @@
-# Resource Management
+# Conceptual Overview
 
 Resource managers fill in the gap between the tasks and components by implementing the process of allocating and deallocating a specific component (i.e., a resource). Because a resource can be requested by multiple actions and could be dynamically combined from multiple sub-resources, an accounting and error propagation system, Resource Registrar (RR), is used inside every resource manager and its interface.
 
@@ -28,7 +28,7 @@ Resource managers fill in the gap between the tasks and components by implementi
 >
 >* **Visualization Manager**: Visualization Manager uses RViz as the main platform for visualization, where each displayable data type is displayed via dynamically loadable RViz plugins. Thus data can be visualized programmatically on demand.
 >
->* **Context Manager**: Context Manager maintains a model of the world as hierarchical relations between maps and world objects in a tree structure. The world model is shared with other robots (other instances of Context Manager) via RIS, allowing to build and utilize a common world model in collaborative tasks.
+>* **Context Manager**: Context Manager maintains a model of the world as hierarchical relations between maps and world objects in a tree structure. The world model is shared with other robots (other instances of Context Manager allowing to build and utilize a common world model in collaborative tasks.
 
 <p align="center">
   <img src="figures/robot.gif" alt="Enabling features" class="center" width="30%"/>

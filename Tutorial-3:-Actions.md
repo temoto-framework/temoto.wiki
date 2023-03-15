@@ -1,9 +1,12 @@
-Note: This tutorial assumes that you are familiar with the concept of Actions and UMRFs in TeMoto. 
+> ***Note**: This tutorial assumes that you are familiar with the concept of Actions and UMRFs in TeMoto.*
+
+> ***Note**: All examples shown in this tutorial can be found and replicated via [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) repository.*
+
+---
 
 The basis for an action can be easily generated via TeMoto Action Assistant. Since the structure of an action is defined by its UMRF, the TeMoto Action Assistant provides the graphical interface for creating an UMRF. Once you are happy with the UMRF, a basis for action implementation package is generated, including a c++ source file. Each action is implemented as a ROS package.
 
-Create a TeMoto Action
-=================
+# Create a TeMoto Action
 
 ## 1) Launch the TeMoto action assistant GUI
 
