@@ -168,7 +168,7 @@ cd test
 gedit ta_navigate_robot.umrfg.json
 ```
 
-Trigger the navigation action to seng the goal pose to the robotont base. 
+Trigger the navigation action to send the goal pose to the robotont base. 
 ``` bash
 roslaunch ta_navigate_robot invoke_action.launch wake_word:=my_temoto
 ```
