@@ -177,7 +177,7 @@ If you want to visualize it on rviz run:
 ``` bash
 rviz __ns:=my_temoto/robot_manager/robots/robotont_sim
 ```
-Add RobotModel
-Add map, and select the right topic
+* Add **RobotModel**
+* Add **map** and select the right topic from the dropdown menu
 
 
