@@ -261,7 +261,7 @@ In order to connect the actions, select the parent node, then right click over t
 
 Once you finish the graph, hit the generate button under the *"Generate Actions"* tab, which creates a json file in the umrf_graphs folder. 
 
-*** Note: For testing purposes: Fill the input parameters in the *".umrfg.json"* file and run the graph using the following command:
+> ***Note**: For testing purposes: Fill the input parameters in the *".umrfg.json"* file and run the graph using the following command:*
 
 ``` bash
 rosrun temoto_action_engine parser_node <path_to_umrfg.json> <temoto_namespace>
