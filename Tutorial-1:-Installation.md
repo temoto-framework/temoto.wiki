@@ -14,8 +14,14 @@ You can skip this part if you already have ROS and catkin workspace set up.
 **2) git clone temoto repository:**
 
 ``` bash
-cd <your_catkin_ws_dir>/src
-git clone --recursive https://github.com/temoto-framework/temoto.git
+#install dependencies
+sudo apt install ros-noetic-moveit-ros-planning-interface
+
+# Navigate to your catkin workspace
+cd <catkin_workspace>/src
+
+# Clone TeMoto and all it's dependencies
+git clone --recursive https://github.com/temoto-telerobotics/temoto
 ```
 
 **3) Build your catkin workspace:**
