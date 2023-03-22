@@ -38,7 +38,7 @@ Go to the *"UMRF Editor"* tab (depicted in Fig. 2). This tab consists of 2 main 
 
 >**Figure 2:**  UMRF Editor tab
 
-Each action is represented with an interactive circle in the canvas, that you can drag $ drop, or simply select to change its parameters in the Item Editor section. 
+Each action is represented with an interactive circle in the canvas, that you can drag & drop, or simply select to change its parameters in the Item Editor section. 
 
 * Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add_numbers"* 
 * Add new input parameter by right-clicking on the "Input Parameters" item and selecting *"ADD parameter"*.
