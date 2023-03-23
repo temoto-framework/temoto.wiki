@@ -14,21 +14,21 @@ The idea is that each robot you set up TeMoto for has its dedicated TeMoto confi
 used as a ROS namespace of robot-specific ROS nodes and topics. For example, when launching `temoto.launch` without any further arguments, then the name of the TeMoto config is assumed to be the namespace.*
 
 # Generate a TeMoto Config Package
-> ***Note**: Use the following commands to create a TeMoto Config from scratch, or clone the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package, which already contains the TeMoto config and a set of TeMoto actions for the upcoming tutorials.*
+
 
 Open a terminal window and type:
 
 ``` bash
-rosrun temoto_workspace_generator generate_workspace <my_temoto_config> <path>
+rosrun temoto_workspace_generator generate_workspace <custom_temoto_config> <path>
 ```
-It generates a TeMoto config package with the name <my_temoto_config> at your desired location.  
+It generates a TeMoto config package with the name <custom_temoto_config> at your desired location.  
 
 Since TeMoto config is a ROS package, the following makes the most sense:
 
 ``` bash
 # Navigate to the source folder of your catkin workspace
 cd <catkin-ws>
-rosrun temoto_workspace_generator generate_workspace my_temoto_config src
+rosrun temoto_workspace_generator generate_workspace custom_temoto_config src
 
 # Don't forget to build and source your catkin workspace
 catkin build
@@ -40,10 +40,10 @@ source devel/setup.bash
 TeMoto config package has following folder structure:
 
 ```
-my_temoto_config/
+custom_temoto_config/
 |__temoto_actions/
 |__umrf_graphs/
-|__my_temoto_config/
+|__custom_temoto_config/
      |__config/
      |__launch/
      |    |__action_assistant.launch
@@ -54,11 +54,11 @@ my_temoto_config/
 
 where
 
-* `my_temoto_config/my_temoto_config`:
+* `custom_temoto_config/custom_temoto_config`:
 Contains the launch files to launch TeMoto and the Action Assistant, as well as config folder where ,e.g., Component Manager, Robot Manager or other configuration files can be stored.
 
-* `my_temoto_config/temoto_actions`:
+* `custom_temoto_config/temoto_actions`:
 The default directory where the Action Assistant will generate the TeMoto Actions.
 
-* `my_temoto_config/umrf_graphs`:
+* `custom_temoto_config/umrf_graphs`:
 The default directory where the Action Assistant will generate the UMRF graphs.
