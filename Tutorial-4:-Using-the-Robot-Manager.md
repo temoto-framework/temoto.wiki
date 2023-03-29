@@ -45,9 +45,9 @@ Now you should be able to either initialize or command a robot using the RMI.
 
 In order to run the demo, make sure you have the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package in your catkin workspace. 
 
-> ***Note**: In previos tutorials, we created a *"my_temoto_config"* package from scratch to understand the structure of the TeMoto config. You can now delete/replace it with the one provided on the TeMoto Tutorials repository, which contains a set of TeMoto actions to control a robot.*
+> ***Note**: In previous tutorials, we created a *"my_temoto_config"* package from scratch to understand the structure of the TeMoto config. You can now delete/replace it with the one provided on the TeMoto Tutorials repository, which contains a set of TeMoto actions to control a robot.*
 
-This demo launches a dual arm mobile manipulator (husky robot), that provides a navigation and manipulation funtionalities, and by using a regular ROS node with the RMI, we can load and command the robot.
+This demo launches a dual arm mobile manipulator (husky robot), that provides a navigation and manipulation functionalities, and by using a regular ROS node with the RMI, we can load and command the robot.
 
 This node creates a RMI object, that provides a simplified API for communicating with the Robot Manager. 
 The first step is to initialize the robot, which basically launches the drivers and controllers defined on the robot_description.yaml file, then it sends a navigation goal for the mobile base, and once the robot reaches the goal, the node commands the arm to move the arm to a target pose. At the end, the process manager unloads all of the resources.
@@ -65,7 +65,7 @@ rosrun my_temoto_config rmi_command_robot __ns:=my_temoto
 
 # Demo 2: Run the Husky autonomous navigation example
 
-For this demo we are gonna trigger a UMRF graph that contains three navigation actions in a loop (same action with diferent input parameters).
+For this demo we will trigger a UMRF graph that contains three navigation actions in a loop (same action with different input parameters).
 
 
 Launch TeMoto:
