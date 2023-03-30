@@ -143,12 +143,13 @@ Create a robotont_nav_controller.launch file with the following lines:
       cmd_vel_topic: "cmd_vel"
 ```
 
+Now that we have all of the files set up, we can re-use the temoto actions to control robotont.
 Run TeMoto
 ``` bash
 roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 ```
 
-Change the name of the robot_name input param for ***"robotont_sim"*** in the ta_initialize_robot 
+Change the name of the robot_name input param for ***"robotont_sim"*** in the *"test/ta_initialize_robot.umrfg.json"* file
 
 ``` bash
 roscd ta_initialize_robot
@@ -161,7 +162,7 @@ Load the robot
 roslaunch ta_initialize_robot invoke_action.launch wake_word:=my_temoto
 ```
 
-Change the name of the robot_name and (x,y,yaw) goal pose in the ta_navigate_robot temoto action
+Change the name of the robot_name and (x,y,yaw) goal pose in the *"test/ta_navigate_robot.umrfg.json"* temoto action
 ``` bash
 roscd ta_navigate_robot
 cd test

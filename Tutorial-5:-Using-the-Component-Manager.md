@@ -37,7 +37,7 @@ roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 rosrun my_temoto_config component_manager_client __ns:=my_temoto
 ```
 
-The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 15 seconds and then unload the resource.
+The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 30 seconds and then unload the resource.
 
 Once the node is running, you should be able to see the topics related to the usb cam among there are:
 * /my_temoto/usb_cam/camera_info
