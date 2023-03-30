@@ -46,10 +46,7 @@ Now you should be able to either initialize or command a robot using the RMI.
 
 # Demo 1: Using Robot Manager Interface in a regular ROS Node
 
-
-This tutorial launches a dual arm mobile manipulator (husky robot), that provides a navigation and manipulation funtionalities. For this demo (1), we will use a regular ROS Node with a RMI object to load and command the robot.
-
-In order to run the demo, make sure you have the [Temoto Tutorials](https://github.com/temoto-framework-demos/temoto_tutorials) package in your catkin workspace.
+This tutorial launches a dual arm mobile manipulator (husky robot), that provides a navigation and manipulation functionalities. For this demo (1), we will use a regular ROS Node with a RMI object to load and command the robot.
 
 This node creates a RMI object, that provides a simplified API for communicating with the Robot Manager.
 The first step is to initialize the robot, which basically launches the drivers and controllers defined on the robot_description.yaml file, then it sends a navigation goal for the mobile base, and once the robot reaches the goal, the node commands the arm to move the arm to a target pose. At the end, the process manager unloads all of the resources.
@@ -104,7 +101,7 @@ Trigger the TeMoto Action again.
 
 # Demo 3: Run the Husky autonomous navigation example
 
-For this demo(3) we will trigger a UMRF graph that contains three navigation actions in a loop (same action with diferent input parameters).
+For this demo(3) we will trigger a UMRF graph that contains three navigation actions in a loop (same action with different input parameters).
 
 <p align="center">
   <img src="figures/robot_manaer_nav_cycle.png" alt="UMRF Graph" class="center" width="500"/>
