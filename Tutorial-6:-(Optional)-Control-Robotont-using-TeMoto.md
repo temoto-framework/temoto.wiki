@@ -8,7 +8,7 @@ Robotont is an omnidirectional mobile base with ROS support, developed by the In
 
 >**Figure 1:** Robotont mobile base.
 
-Get all the necessary packages
+## Get all the necessary packages
 
 ``` bash
 cd <your_catkin_ws_dir>/src
@@ -144,12 +144,12 @@ Create a robotont_nav_controller.launch file with the following lines:
 ```
 
 Now that we have all of the files set up, we can re-use the temoto actions to control robotont.
-Run TeMoto
+* Run TeMoto
 ``` bash
 roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
 ```
 
-Change the name of the robot_name input param for ***"robotont_sim"*** in the *"test/ta_initialize_robot.umrfg.json"* file
+* Change the name of the robot_name input param to ***"robotont_sim"*** in the *"test/ta_initialize_robot.umrfg.json"* file
 
 ``` bash
 roscd ta_initialize_robot
@@ -157,28 +157,28 @@ cd test/
 gedit ta_initialize_robot.umrfg.json
 ```
 
-Load the robot
+* Load the robot
 ``` bash
 roslaunch ta_initialize_robot invoke_action.launch wake_word:=my_temoto
 ```
 
-Change the name of the robot_name and (x,y,yaw) goal pose in the *"test/ta_navigate_robot.umrfg.json"* temoto action
+* Change the name of the robot_name and (x,y,yaw) goal pose in the *"test/ta_navigate_robot.umrfg.json"* temoto action
 ``` bash
 roscd ta_navigate_robot
 cd test
 gedit ta_navigate_robot.umrfg.json
 ```
 
-Trigger the navigation action to send the goal pose to the robotont base. 
+* Trigger the navigation action to send the goal pose to the robotont base. 
 ``` bash
 roslaunch ta_navigate_robot invoke_action.launch wake_word:=my_temoto
 ```
 
-If you want to visualize it on rviz run: 
+* If you want to visualize it on rviz run: 
 ``` bash
 rviz __ns:=my_temoto/robot_manager/robots/robotont_sim
 ```
 * Add **RobotModel**
-* Add **map** and select the right topic from the dropdown menu
+* Add **map** and select the right topic from the drop down menu
 
 
