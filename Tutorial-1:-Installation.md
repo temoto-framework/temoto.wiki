@@ -15,19 +15,30 @@ You can skip this part if you already have ROS and catkin workspace set up.
 
 ``` bash
 # Navigate to your catkin workspace
-cd <catkin_workspace>/src
+cd <your-catkin-ws-dir>/src
 
 # Clone TeMoto
 git clone --recursive https://github.com/temoto-telerobotics/temoto
+```
+
+**3) Install the dependencies**
+
+``` bash
+# Source ROS if you haven't yet
+source /opt/ros/<your-ros-distro>/setup.bash
 
 # Install the dependencies
 cd ..
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-**3) Build your catkin workspace:**
+**4) Build your catkin workspace:**
 
 ``` bash
-cd <your_catkin_ws_dir>
+cd <your-catkin-ws-dir>
 catkin build  
 ```
+
+---
+
+**Next**: [Tutorial 2 - "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config)
