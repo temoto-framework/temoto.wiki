@@ -2,11 +2,11 @@
 # Overview
 
 TeMoto configuration package, or TeMoto config in short, organizes all your application specific assets as a single neat ROS package. These assets include:
- * Configuration files
- * TeMoto actions
- * UMRF graphs
- * Custom scripts and source files
- * etc
+ * *Configuration files*
+ * *TeMoto actions*
+ * *UMRF graphs*
+ * *Custom scripts* and *source files*
+ * etc.
 
 The idea is that each robot you set up TeMoto for has its dedicated TeMoto config. Therefore we highly recommend to create and use a TeMoto configuration package as the basis of your TeMoto setup.
 
@@ -19,9 +19,9 @@ used as a ROS namespace of robot-specific ROS nodes and topics. For example, whe
 Open a terminal window and type:
 
 ``` bash
-rosrun temoto_workspace_generator generate_workspace <custom_temoto_config> <path>
+rosrun temoto_workspace_generator generate_workspace <custom-temoto-config> <path>
 ```
-It generates a TeMoto config package with the name <custom_temoto_config> at your desired location.  
+It generates a TeMoto config package with the name <custom-temoto-config> at your desired location.  
 
 Since TeMoto config is a ROS package, the following makes the most sense:
 
@@ -55,10 +55,14 @@ custom_temoto_config/
 where
 
 * `custom_temoto_config/custom_temoto_config`:
-Contains the launch files to launch TeMoto and the Action Assistant, as well as config folder where ,e.g., Component Manager, Robot Manager or other configuration files can be stored.
+Contains the launch files to launch TeMoto and the Action Assistant, as well as config folder where, e.g., Component Manager, Robot Manager or other configuration files can be stored.
 
 * `custom_temoto_config/temoto_actions`:
 The default directory where the Action Assistant will generate the TeMoto Actions.
 
 * `custom_temoto_config/umrf_graphs`:
 The default directory where the Action Assistant will generate the UMRF graphs.
+
+---
+
+**Next**: [Tutorial 3 - "Actions"](https://github.com/temoto-framework/temoto/wiki/Tutorial-3:-Actions)
