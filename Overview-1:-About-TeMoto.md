@@ -33,3 +33,7 @@ TeMoto’s architecture builds upon above described component-based applications
 <p align="center">
   <img src="figures/temoto_overview_1_architecture_mrc.png" alt="Enabling features" class="center" width="550"/>
 </p>
+
+---
+
+**Next**: [Overview 2 - "Task Management"](https://github.com/temoto-framework/temoto/wiki/Overview-2:-Task-Management)

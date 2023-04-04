@@ -49,4 +49,6 @@ TeMoto actions are implemented in C++ and maintained as shared libraries. Each a
 
 The **Action Engine** is a host program that provides dynamic loading and execution of sequential/concurrent actions as well as action loops. Thus a range of tasks can be described and executed by combining primitive and reusable actions. For example, “picking up an object” task can be formed by “locate-object,” “navigate-to,” “move-manipulator-at,” and “grab” actions executed sequentially.
 
-See [[Tutorial 3: "Actions"|Tutorial 3: Actions]] to implement your own TeMoto action.
+---
+
+**Next**: [Overview 3 - "Resource Management"](https://github.com/temoto-framework/temoto/wiki/Overview-3:-Resource-Management)
