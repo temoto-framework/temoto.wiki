@@ -11,17 +11,20 @@
 * [[Task Management|Overview 2: Task Management]]
 * [[Resource Management|Overview 3: Resource Management]]
 
+<br></br>
+
 ## Tutorials
-### Basics
+#### Basics
 * [[Install TeMoto|Tutorial 1: Installation]]
 * [[Create a TeMoto Config|Tutorial 2: TeMoto Config]]
 * [[Create Actions and UMRF Graphs|Tutorial 3: Actions]]
 
-### Resource Manager How-to's
-* [[Robot Manager|Tutorial 4: Using the Robot Manager]]
+#### Resource Manager How-to's
+* [[Process Manager|Tutorial 4: Using the Process Manager]]
 * [[Component Manager|Tutorial 5: Using the Component Manager]]
+* [[Robot Manager|Tutorial 6: Using the Robot Manager]]
 
-### Advanced & Other
+#### Advanced & Other
 * [[Multi-Robot Setup|Tutorial Adv1: Multiple Instances of TeMoto]]
 
 <br></br>
