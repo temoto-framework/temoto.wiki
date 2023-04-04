@@ -134,25 +134,21 @@ and replace it with code that adds up the numbers and puts the result to the out
 
 
 ``` bash
-   catkin build
-   # (source your workspace)
-```
+catkin build
+# (source your workspace)
 
-``` bash
-   #In one terminal, run TeMoto 
-   roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
+# In the first terminal, launch TeMoto 
+roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
+
+# In the second terminal, invoke the UMRF Graph
+roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
 ```
-Use another terminal to invoke the action.
 >***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [Tutorial 2: "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config) for more details).*
 
-``` bash
-   roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
-```
-
-If you followed this tutorial step-by-step, then you should see this in the original terminal from within which TeMoto was launched:
+The first terminal, where you launched TeMoto, should show:
 
 ``` terminal
-   [my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
+[my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
 ```
 
 You can change the input values (denoted as ``pvf_value``) by modifying the `test/<name_temoto_action>.umrfg.json` under your action package root folder like so:
@@ -185,11 +181,11 @@ You can change the input values (denoted as ``pvf_value``) by modifying the `tes
 Save the file and run `invoke_action.launch` again (no need to recompile the code). The terminal output should now be:
 
 ``` terminal
-    [my_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
-    [executeUmrfGraph] UMRF graph 'ta_add_numbers' invoked successfully.
-    [my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
-    [my_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
-    [monitoringLoop] Clearing umrf graph 'ta_add_numbers'
+[my_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
+[executeUmrfGraph] UMRF graph 'ta_add_numbers' invoked successfully.
+[my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
+[my_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
+[monitoringLoop] Clearing umrf graph 'ta_add_numbers'
 ```
 
 
@@ -235,33 +231,30 @@ out_param_product = in_param_output_1 * in_param_factor;
 TEMOTO_INFO_STREAM( in_param_output_1 << " times " << in_param_factor << " is " << out_param_product);
 ```
 
-* Build and test the graph.
+### 6.2) Build and test the graph.
 
 ``` bash
-   catkin build
-   # (source your workspace)
+catkin build
+# (source your workspace)
 ```
 
-* Fill the input parameters in the *"add_and_multiply.umrfg.json"* file
-Locate the *"input_1"*, and add *"pvf_value": 2.0*
+* Open the `"<my_temoto_config>/umrf_graphs/add_and_multiply.umrfg.json"` file
+* Locate the *"input_1"*, and add *"pvf_value": 2.0*:
 
 ``` yaml
-"input_1": {
-    "pvf_type": "number",
-    "pvf_value": 2.0
-},
+    "input_1": {
+        "pvf_type": "number",
+        "pvf_value": 2.0
+    }
 ```
-Do the same for *"input_2"* and *"factor"* parameters with values 3.0 and 5.0 respectivelly.
-
-* Run the graph using the following command:*
+* Do the same for *"input_2"* and *"factor"* parameters with values 3.0 and 5.0 respectivelly.
+* Invoke the graph:
 
 ``` bash
-#In one terminal, run TeMoto
+# In the first terminal, launch TeMoto
 roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
-```
 
-``` bash
-# Trigger the UMRF Graph
+# In the second terminal, invoke the UMRF Graph
 rosrun temoto_action_engine parser_node <path_to_add_and_multiply.umrfg.json> <temoto_namespace>
 ```
 
@@ -280,9 +273,13 @@ Now you should see :
 [monitoringLoop] Clearing umrf graph 'add_and_multiply'
 ```
 
-### 6.2) Add an existing action
+### 6.3) Add an existing action
 
-* In case that you already have a TeMoto action and want to include it into the UMRF graph, you can type a description on the *Graph description* field, highlight it and then right click to get the *Annotate as Existing action* option, and select the desired TeMoto action from the list.
+In order to add an existing action into the UMRF graph:
+* Type something into the *Graph description* field
+* Highlight it
+* Right click to get the *Annotate as Existing action* option
+* Select the desired TeMoto action from the list.
 
 It creates an action in the UMRF viewer canvas with the input and output parameters already set up. This is useful when we want to reuse the same action multiple times.
 
