@@ -1,6 +1,6 @@
 >Process Manager is a ROS node, which can dynamically invoke programs, including ROS executables, ROS launch files and regular executables. Running programs are then monitored for process failures (via segmentation faults, unexpected shutdowns, etc), which are reported to the consumers of the failed resource.
 
-This is a simple demonstration of Process Manager (PM) from client's perspective. In this example the PM is used to load a ROS related program (rqt_graph) and also regular Ubuntu program (Gnome calcultator), but you can modify the example to load other components that may relate better to your use-case. First, here's the whole C++ demo application (explanations will follow):
+This is a simple demonstration of Process Manager (PM) from client's perspective. In this example the PM is used to load a ROS related program (rqt_graph) and also regular Ubuntu program (Gnome calcultator), but you can modify the example to load other components that may relate better to your use-case. The second part of the tutorial shows how you can integrate PM to your custom ROS package. But first, here's the whole C++ demo application (explanations will follow):
 
 ``` c++
 #include "ros/ros.h"
@@ -34,12 +34,12 @@ int main(int argc, char** argv)
 
 Open up a terminal and run:
 ``` bash
-roslaunch tutorials_temoto_config temoto.launch
+roslaunch my_temoto_config temoto.launch
 ```
 
 Open up another terminal and run:
 ``` bash
-rosrun tutorials_temoto_config process_manager_client __ns:=tutorials
+rosrun my_temoto_config process_manager_client __ns:=tutorials
 ```
 
 ***Note: Don't forget to source your catkin workspace***
@@ -63,7 +63,7 @@ rosrun tutorials_temoto_config process_manager_client __ns:=tutorials
 >``` c++
 >temoto_process_manager::LoadProcess load_process_msg = pmi.loadSysResource("gnome-calculator");
 >
->ros::Duration(5).sleep();
+>ros::Duration(10).sleep();
 >
 >pmi.unloadResource(load_process_msg);
 >```
@@ -79,3 +79,7 @@ rosrun tutorials_temoto_config process_manager_client __ns:=tutorials
 >Load a ROS program an example of a ROS executable (regularly invoked via `rosrun`). The first parameter indicates the ROS package name and the second indicates the executable. Additional arguments can also be passed as a third `std::string` variable. The same method can be used to load ROS launch files.
 >
 >Note that this time the `unloadResource` was not invoked, as the destructor of `pmi` object automatically unloads all loaded resources.
+
+### Integration details
+
+TODO
