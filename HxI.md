@@ -5,8 +5,8 @@
 
 * Body:
   * [Kinect SDK](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
-  * [OpenKinect](https://github.com/OpenKinect/libfreenect) (old)
-  * [Azure Kinect DK](https://github.com/microsoft/Azure-Kinect-Sensor-SDK)
+  * [OpenKinect](https://github.com/OpenKinect/libfreenect)
+  * [Azure Kinect SDK](https://github.com/microsoft/Azure-Kinect-Sensor-SDK)
   * [Alpha-Pose](https://github.com/MVIG-SJTU/AlphaPose)
 
 * Head:
