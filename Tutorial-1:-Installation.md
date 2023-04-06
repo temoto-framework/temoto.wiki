@@ -9,16 +9,29 @@ If you want to get the whole TeMoto framework, then follow the instructions belo
 You can skip this part if you already have ROS and catkin workspace set up.
 
 - [Setting up ROS](http://wiki.ros.org/ROS/Installation)
+- [Installing catkin_tools](https://catkin-tools.readthedocs.io/en/latest/installing.html)
 - [Creating a catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace>)
 
-**2) git clone temoto repository:**
+**2-a) git clone temoto repository:**
 
 ``` bash
 # Navigate to your catkin workspace
 cd <your-catkin-ws-dir>/src
 
 # Clone TeMoto
-git clone --recursive https://github.com/temoto-telerobotics/temoto
+git clone --recursive https://github.com/temoto-framework/temoto
+```
+
+**2-b) git clone temoto_tutorials repository:**
+
+Clone the `temoto_tutorials` repository if you are planning to go through the tutorials:
+
+``` bash
+# Navigate to your catkin workspace
+cd <your-catkin-ws-dir>/src
+
+# Clone TeMoto tutorials
+git clone --recursive https://github.com/temoto-framework-demos/temoto_tutorials
 ```
 
 **3) Install the dependencies**

@@ -11,7 +11,7 @@ TeMoto configuration package, or TeMoto config in short, organizes all your appl
 The idea is that each robot you set up TeMoto for has its dedicated TeMoto config. Therefore we highly recommend to create and use a TeMoto configuration package as the basis of your TeMoto setup.
 
 > ***Note**: As each robot is expected to have a unique TeMoto config name, this name is by default
-used as a ROS namespace of robot-specific ROS nodes and topics. For example, when launching `temoto.launch` without any further arguments, then the name of the TeMoto config is assumed to be the namespace.*
+used as a [ROS namespace](http://wiki.ros.org/Names) of robot-specific ROS nodes and topics. For example, when launching `temoto.launch` without any further arguments, then the name of the TeMoto config is assumed to be the namespace.*
 
 # Generate a TeMoto Config Package
 
