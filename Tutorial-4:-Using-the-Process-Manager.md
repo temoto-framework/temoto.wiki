@@ -82,4 +82,40 @@ rosrun my_temoto_config process_manager_client __ns:=tutorials
 
 ### Integration details
 
-TODO
+As a standard with ROS packages, you have to modify the `CMakeLists.txt` and `package.xml` files
+
+#### CMakeLists
+
+Add `temoto_process_manager` to the `find_package` macro and declare it as a dependency of your custom package. The simplest way to make your custom targets (executables, libraries) link with `temoto_process_manager` is to use the `catkin_LIBRARIES` variable: 
+
+``` cmake
+find_package(catkin REQUIRED COMPONENTS
+  <other-packages>
+  temoto_process_manager
+)
+
+catkin_package(
+  ...
+  CATKIN_DEPENDS <other-deps> temoto_process_manager 
+)
+
+add_executable(my_custom_exec
+  src/my_custom_exec.cpp
+)
+add_dependencies(my_custom_exec
+  ${catkin_EXPORTED_TARGETS} 
+  ${${PROJECT_NAME}_EXPORTED_TARGETS}
+)
+target_link_libraries(my_custom_exec
+  ${catkin_LIBRARIES}
+)
+```
+
+#### package.xml
+
+Add `temoto_process_manager` as a dependency:
+
+``` xml
+<depend>temoto_process_manager</depend>
+```
+
