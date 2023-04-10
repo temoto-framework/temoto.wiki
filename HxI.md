@@ -4,6 +4,7 @@
 <summary>Pose estimation</summary>
 
 * Body:
+  * OpenPose ([Project page](https://github.com/CMU-Perceptual-Computing-Lab/openpose)) ([ROS wrapper](https://github.com/ravijo/ros_openpose))
   * [Kinect SDK](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
   * [OpenKinect](https://github.com/OpenKinect/libfreenect)
   * [Azure Kinect SDK](https://github.com/microsoft/Azure-Kinect-Sensor-SDK)
@@ -14,15 +15,19 @@
   * [OpenHeadPose](https://gitlab.idiap.ch/software/openheadpose)
 
 * Hands:
+  * UltraLeap / LeapMotion ([Project page](https://docs.ultraleap.com/linux/)) ([ROS wrapper](http://wiki.ros.org/leap_motion))
   * [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)
   * [OpenNI/NITE](https://robots.uc3m.es/installation-guides/install-openni-nite.html#install-openni2-ubuntu)
+
+* Other
+  * Social LEAP Estimates Animal Poses (SLEAP) ([Project page](https://sleap.ai/index.html))
 
 </details>
 
 <details>
 <summary>Visual Data Processing</summary>
 
-* [FaceReader](https://vicarvision.nl/products/facereader/) (Expensive >2000 euro)
+* [FaceReader](https://vicarvision.nl/products/facereader/)
 * Affdex SDK
 * [Face API](https://learn.microsoft.com/en-us/azure/cognitive-services/computer-vision/overview-identity) (~12 months free trial)
 
@@ -51,14 +56,13 @@
 <details>
 <summary>Automatic Speech Recognition (ASR)</summary>				
 
-* [Google](https://cloud.google.com/speech-to-text)
-* [Microsoft](https://azure.microsoft.com/en-us/products/cognitive-services/speech-to-text)
-* Dragon Naturally Speaking (15 usd - 500 usd)
-* Siri
-* Amazon
-* Kaldi [github](https://github.com/kaldi-asr/kaldi)(~40 Gb) [Tutorial](https://www.assemblyai.com/blog/kaldi-speech-recognition-for-beginners-a-simple-tutorial/)
-* [Julius](https://github.com/julius-speech/julius)
-* [CMUSphinx](https://cmusphinx.github.io/)
+* VOSK ([Project page](https://alphacephei.com/vosk/)) ([ROS wrapper](https://github.com/alphacep/ros-vosk))
+* CMUSphinx ([Project page](https://cmusphinx.github.io/))
+* Google Speech-to-Text ([Project page](https://cloud.google.com/speech-to-text)) ([ROS wrapper](https://github.com/achuwilson/gspeech))
+* Microsoft Speech-to-Text ([Project page](https://azure.microsoft.com/en-us/products/cognitive-services/speech-to-text))
+* Amazon Speech-to-Text ([Project page](https://aws.amazon.com/transcribe/))
+* Kaldi ([Project page](https://github.com/kaldi-asr/kaldi)) ([Tutorial](https://www.assemblyai.com/blog/kaldi-speech-recognition-for-beginners-a-simple-tutorial/))
+* Julius ([Project page](https://github.com/julius-speech/julius))
 </details>
 
 <details>
@@ -79,7 +83,15 @@
 
 </details>
 
-Others
-* [Social LEAP Estimates Animal Poses (SLEAP)](https://sleap.ai/index.html)
+<details>
+<summary>Hardware / Software components</summary>
 
-* [NAOqi](http://doc.aldebaran.com/2-5/index_dev_guide.html)  Framework used to program NAO
+* Hardware components
+  * usb_cam ([ROS package](https://github.com/ros-drivers/usb_cam))
+  * realsense_ros ([ROS package](https://github.com/IntelRealSense/realsense-ros/tree/ros1-legacy))
+  * UltraLeap / LeapMotion ([Project page](https://docs.ultraleap.com/linux/)) ([ROS wrapper](http://wiki.ros.org/leap_motion))
+
+* Software components
+  * ar_track_alvar ([ROS package](http://wiki.ros.org/ar_track_alvar))
+
+</details>
