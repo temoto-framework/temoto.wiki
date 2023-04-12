@@ -3,6 +3,15 @@
 <details>
 <summary>Pose estimation</summary>
 
+
+Body, Hands, etc. Recognition
+
+Speech Recognition
+
+Sensors
+
+Data and Signal Processing
+
 * Body:
   * OpenPose ([Project page](https://github.com/CMU-Perceptual-Computing-Lab/openpose)) ([ROS wrapper](https://github.com/ravijo/ros_openpose))
   * [Kinect SDK](https://www.microsoft.com/en-us/download/details.aspx?id=44561)
