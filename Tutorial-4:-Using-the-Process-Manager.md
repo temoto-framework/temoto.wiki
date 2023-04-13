@@ -34,12 +34,12 @@ int main(int argc, char** argv)
 
 Open up a terminal and run:
 ``` bash
-roslaunch my_temoto_config temoto.launch
+roslaunch tutorials_temoto_config temoto.launch
 ```
 
 Open up another terminal and run:
 ``` bash
-rosrun my_temoto_config process_manager_client __ns:=tutorials
+rosrun tutorials_temoto_config process_manager_client __ns:=tutorials
 ```
 
 ***Note: Don't forget to source your catkin workspace***

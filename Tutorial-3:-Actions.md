@@ -4,15 +4,69 @@
 
 ---
 
-The basis for an action can be easily generated via TeMoto Action Assistant. Since the structure of an action is defined by its UMRF, the TeMoto Action Assistant provides the graphical interface for creating an UMRF. Once you are happy with the UMRF, a basis for action implementation package is generated, including a c++ source file. Each action is implemented as a ROS package.
+# Running and stopping UMRF graphs 
+
+First, let's play around with some predefined UMRF graphs in the `temoto_tutorials` to see how actions can be used to load and control a robot or multiple robots. Then, a detailed guide is provided on how TeMoto actions and UMRF graphs can be created.
+
+This example utilizes a simulation of [robotont](https://github.com/robotont), which is a holonomic mobile base. 
+
+## Single robot example
+
+Launch TeMoto and bring up robotont:
+
+``` bash
+# Bring up TeMoto in the first terminal
+roslaunch tutorials_temoto_config temoto.launch temoto_namespace:=robotont
+
+# Navigate to the UMRF graphs folder in the second termial and run the graph
+cd <your-catkin-ws-dir>/src/temoto_tutorials/tutorials_temoto_config/umrf_graphs
+
+rosrun temoto_action_engine umrf_graph_publisher robotont_sim_1_initialize.umrfg.json robotont
+```
+
+You should now see RViz and a robot that's standing still. The `robotont_sim_1_initialize` UMRF graph contained two actions, where the first one, [`ta_initialize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_initialize_robot), loaded the robot via Robot Manager, and the second action, [`ta_visualize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_visualize_robot), visualized the robot via Visualization Manager. Now lets make the robot continuously navigate between three waypoints:
+
+``` bash
+# In the same terminal where you invoked the previous UMRF graph
+rosrun temoto_action_engine umrf_graph_publisher robotont_sim_1_nav_cycle.umrfg.json robotont
+```
+
+The `robotont_sim_1_nav_cycle` UMRF graph contained three instances of [`ta_navigate_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_navigate_robot) action, configured into a cycle. Once you had enough fun watching a robot go endlessly in circles, you can stop the graph by publishing a ROS message to the `/broadcast_stop_umrf_graph` topic:
+
+```bash
+rostopic pub -1 /broadcast_stop_umrf_graph temoto_action_engine/BroadcastStopUmrfGraph "umrf_graph_name: 'robotont_sim_1_nav_cycle'
+targets:
+- 'robotont'"
+```
+
+## Multi-robot example
+
+This example demonstrates the Action Engine's capability to run UMRF graphs concurrently. If you're going through this section directly from the previous one (*"Single robot example"*) then you can just load in a new robot by running:
+
+``` bash
+rosrun temoto_action_engine umrf_graph_publisher robotont_sim_2_initialize.umrfg.json robotont
+```
+
+And now you can make both robot perform the cyclical navigation task via:
+
+``` bash
+rosrun temoto_action_engine umrf_graph_publisher robotont_sim_1_nav_cycle.umrfg.json robotont
+rosrun temoto_action_engine umrf_graph_publisher robotont_sim_2_nav_cycle.umrfg.json robotont
+```
+
+<p align="center">
+  <img src="figures/tutorial_3_multiple_robotont.png" alt="TeMoto Action Assistant" class="center" width="350"/>
+</p> 
 
 # Create a TeMoto Action
+
+The basis for an action can be easily generated via TeMoto Action Assistant. Since the structure of an action is defined by its UMRF, the TeMoto Action Assistant provides the graphical interface for creating an UMRF. Once you are happy with the UMRF, a basis for action implementation package is generated, including a c++ source file. Each action is implemented as a ROS package.
 
 ## 1) Launch the TeMoto action assistant GUI
 
 
 ``` bash
-roslaunch <my_temoto_config> action_assistant.launch
+roslaunch <tutorials_temoto_config> action_assistant.launch
 ```
 This should bring up the start screen of the action assistant, depicted in Fig. 1. 
 
@@ -87,7 +141,7 @@ Go to the *"Generate Actions"*  tab (depicted in Fig. 5).
 Now navigate to the generated package and open the `action` source file with your preferred editor. For example:
 
 ``` bash
-    cd <my_temoto_config>/temoto_actions/ta_add_numbers/src
+    cd <tutorials_temoto_config>/temoto_actions/ta_add_numbers/src
     gedit ta_add_numbers.cpp
 ```
 
@@ -138,17 +192,17 @@ catkin build
 # (source your workspace)
 
 # In the first terminal, launch TeMoto 
-roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
+roslaunch <tutorials_temoto_config> temoto.launch temoto_namespace:=<namespace>
 
 # In the second terminal, invoke the UMRF Graph
 roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
 ```
->***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<my_temoto_config>` (see [Tutorial 2: "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config) for more details).*
+>***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<tutorials_temoto_config>` (see [Tutorial 2: "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config) for more details).*
 
 The first terminal, where you launched TeMoto, should show:
 
 ``` terminal
-[my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
+[tutorials_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
 ```
 
 You can change the input values (denoted as ``pvf_value``) by modifying the `test/<name_temoto_action>.umrfg.json` under your action package root folder like so:
@@ -181,10 +235,10 @@ You can change the input values (denoted as ``pvf_value``) by modifying the `tes
 Save the file and run `invoke_action.launch` again (no need to recompile the code). The terminal output should now be:
 
 ``` terminal
-[my_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
+[tutorials_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
 [executeUmrfGraph] UMRF graph 'ta_add_numbers' invoked successfully.
-[my_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
-[my_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
+[tutorials_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
+[tutorials_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
 [monitoringLoop] Clearing umrf graph 'ta_add_numbers'
 ```
 
@@ -238,7 +292,7 @@ catkin build
 # (source your workspace)
 ```
 
-* Open the `"<my_temoto_config>/umrf_graphs/add_and_multiply.umrfg.json"` file
+* Open the `"<tutorials_temoto_config>/umrf_graphs/add_and_multiply.umrfg.json"` file
 * Locate the *"input_1"*, and add *"pvf_value": 2.0*:
 
 ``` yaml
@@ -252,10 +306,10 @@ catkin build
 
 ``` bash
 # In the first terminal, launch TeMoto
-roslaunch <my_temoto_config> temoto.launch temoto_namespace:=<namespace>
+roslaunch <tutorials_temoto_config> temoto.launch temoto_namespace:=<namespace>
 
 # In the second terminal, invoke the UMRF Graph
-rosrun temoto_action_engine parser_node <path_to_add_and_multiply.umrfg.json> <temoto_namespace>
+rosrun temoto_action_engine umrf_graph_publisher <path_to_add_and_multiply.umrfg.json> <temoto_namespace>
 ```
 
 Now you should see :

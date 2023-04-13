@@ -131,13 +131,13 @@ Create a robotont_nav_controller.launch file with the following lines:
     executable: "urdf/robotont_realsense.urdf.xacro"
   navigation:
     controller:
-      package_name: "my_temoto_config"
+      package_name: "tutorials_temoto_config"
       executable: "robotont_nav_controller.launch"
       global_planner: "navfn/NavfnROS"
       local_planner: "teb_local_planner/TebLocalPlannerROS"
       scan_topic: "scan"
     driver:
-      package_name: "my_temoto_config" 
+      package_name: "tutorials_temoto_config" 
       executable: "robotont_nav_driver.launch"
       odom_topic: "odom"
       cmd_vel_topic: "cmd_vel"
@@ -146,7 +146,7 @@ Create a robotont_nav_controller.launch file with the following lines:
 Now that we have all of the files set up, we can re-use the temoto actions to control robotont.
 * Run TeMoto
 ``` bash
-roslaunch my_temoto_config temoto.launch temoto_namespace:=my_temoto
+roslaunch tutorials_temoto_config temoto.launch temoto_namespace:=my_temoto
 ```
 
 * Change the name of the robot_name input param to ***"robotont_sim"*** in the *"test/ta_initialize_robot.umrfg.json"* file
