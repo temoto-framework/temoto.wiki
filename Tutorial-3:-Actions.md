@@ -24,14 +24,20 @@ cd <your-catkin-ws-dir>/src/temoto_tutorials/tutorials_temoto_config/umrf_graphs
 rosrun temoto_action_engine umrf_graph_publisher robotont_sim_1_initialize.umrfg.json robotont
 ```
 
-You should now see RViz and a robot that's standing still. The `robotont_sim_1_initialize` UMRF graph contained two actions, where the first one, [`ta_initialize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_initialize_robot), loaded the robot via Robot Manager, and the second action, [`ta_visualize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_visualize_robot), visualized the robot via Visualization Manager. Now lets make the robot continuously navigate between three waypoints:
+You should now see RViz and a robot that's standing still. The `robotont_sim_1_initialize` UMRF graph contained two actions, where the first one, [`ta_initialize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/tutorials_temoto_config/temoto_actions/ta_initialize_robot), loaded the robot via Robot Manager, and the second action, [`ta_visualize_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/tutorials_temoto_config/temoto_actions/ta_visualize_robot), visualized the robot via Visualization Manager.
+
+<p align="center">
+  <img src="figures/tutorial_3_robotont_rviz.png" alt="TeMoto Action Assistant" class="center" width="500"/>
+</p> 
+
+Now lets make the robot continuously navigate between three waypoints:
 
 ``` bash
 # In the same terminal where you invoked the previous UMRF graph
 rosrun temoto_action_engine umrf_graph_publisher robotont_sim_1_nav_cycle.umrfg.json robotont
 ```
 
-The `robotont_sim_1_nav_cycle` UMRF graph contained three instances of [`ta_navigate_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/my_temoto_config/temoto_actions/ta_navigate_robot) action, configured into a cycle. Once you had enough fun watching a robot go endlessly in circles, you can stop the graph by publishing a ROS message to the `/broadcast_stop_umrf_graph` topic:
+The `robotont_sim_1_nav_cycle` UMRF graph contained three instances of [`ta_navigate_robot`](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/tutorials_temoto_config/temoto_actions/ta_navigate_robot) action, configured into a cycle. Once you had enough fun watching a robot go endlessly in circles, you can stop the graph by publishing a ROS message to the `/broadcast_stop_umrf_graph` topic:
 
 ```bash
 rostopic pub -1 /broadcast_stop_umrf_graph temoto_action_engine/BroadcastStopUmrfGraph "umrf_graph_name: 'robotont_sim_1_nav_cycle'
