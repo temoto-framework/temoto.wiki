@@ -59,3 +59,6 @@ All resource managers are structurally very similar, that is, all resource manag
 </p>
 
 >**Figure 3** Illustrates the idea of accessing different resource managers through respective manager interfaces.
+
+***
+Next: 
