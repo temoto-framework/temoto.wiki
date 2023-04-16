@@ -39,7 +39,8 @@ roslaunch tutorials_temoto_config temoto.launch
 
 Open up another terminal and run:
 ``` bash
-rosrun tutorials_temoto_config process_manager_client __ns:=tutorials
+# The '__ns' argument places all the services and topics this node has under a namespace. Without it the 'process_manager_client' is not able to reach TeMoto
+rosrun tutorials_temoto_config process_manager_client __ns:=tutorials_temoto_config
 ```
 
 ***Note: Don't forget to source your catkin workspace***
