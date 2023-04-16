@@ -60,5 +60,6 @@ All resource managers are structurally very similar, that is, all resource manag
 
 >**Figure 3** Illustrates the idea of accessing different resource managers through respective manager interfaces.
 
-***
-Next: [Overview - "Robot Manager"](https://github.com/temoto-framework/temoto/wiki/Overview-4:-Robot-Manager)
+---
+
+**Next**: [Tutorial 1 - "Installation"](https://github.com/temoto-framework/temoto/wiki/Tutorial-1:-Installation)
