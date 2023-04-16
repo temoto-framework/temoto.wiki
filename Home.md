@@ -10,7 +10,7 @@
 * [[About TeMoto|Overview 1: About TeMoto]]
 * [[Task Management|Overview 2: Task Management]]
 * [[Resource Management|Overview 3: Resource Management]]
-* [[Resource Management|Overview 4: Robot Manager]]
+* [[Robot Manager|Overview 4: Robot Manager]]
 
 <br></br>
 
