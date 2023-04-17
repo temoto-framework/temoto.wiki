@@ -2,12 +2,15 @@
 
 ---
 
-Component Manager is designed to maintain information about components and pipes. Components are resources that encompass ROS based programs (nodes/launch files) which provide sensing or data processing functionalities. The description of each component (including published/subscribed topics, package names) is outlined in the `components.yaml` file.
+>**Component Manager** is a ROS node, which maintains information about components (including published/subscribed topics, package names) and can dynamically compose them based on component templates (i.e. *pipes*). Components are ROS based programs (nodes/launch files) which provide sensing or data processing functionalities. A component template outlines the structure of a composed component, e.g., a combination of a manipulator arm and a force-torque sensor with compliance controller. Templates can then be used to dynamically combine individual components and replace faulty ones. Component Manager utilizes [Process Manager](https://github.com/temoto-framework/temoto/wiki/Tutorial-4:-Using-the-Process-Manager) to bring up the components.
 
-Example of usb camera 
+## Describing the Components
+
+The description of each component (including published/subscribed topics, package name, etc) is outlined in the [`components.yaml`](https://github.com/temoto-framework-demos/temoto_tutorials/blob/main/tutorials_temoto_config/tutorials_temoto_config/config/components.yaml) file.
+
+For example, here is a YAML description of a usb_cam-based 2D camera driver: 
 ``` yaml
-Components:
-- component_name: "Any camera on video_device"
+- component_name: "Forward-facing camera"
   component_type: "2d_camera"
   package_name: "tutorials_temoto_config"
   executable:  "usb_cam_remappable.launch"
@@ -20,38 +23,152 @@ Components:
     video_device: "/dev/video0"
 ```
 
-## Demo 1 
-Access a component resource using a regular ROS node and the Component Manager Interface. 
-For this demo you need a usb camera and the usb_cam node installed. 
-if you dont have it, run the following command to install it 
+## Code Example
+
+This is a simple demonstration of the Component Manager (CM) from client's perspective. In this example the CM is used to load a camera, as outlined in the example YAML descripition above, but you can modify the example to load other components that may relate better to your use-case. Here's the whole C++ demo application (explanations will follow):
+
+``` c++
+#include "ros/ros.h"
+#include "temoto_component_manager/component_manager_interface.h"
+
+void componentFailureCallback(temoto_component_manager::LoadComponent load_component_msg
+, temoto_resource_registrar::Status status_msgs)
+{
+  ROS_WARN_STREAM("The following component stopped unexpectedly\n" << load_component_msg.request);
+}
+
+int main(int argc, char** argv)
+{
+  ros::init(argc, argv, "component_manager_client");
+  ros::AsyncSpinner spinner(4);
+  spinner.start();
+
+  temoto_component_manager::ComponentManagerInterface cmi(true);
+  cmi.registerComponentStatusCallback(componentFailureCallback);
+
+  ROS_INFO("Loading 2d_camera");
+  auto responded_topics = cmi.startComponent("2d_camera");
+
+  for (const auto& topic : responded_topics.getOutputTopics())
+  {
+    ROS_INFO_STREAM("* " << topic.first << ": " << topic.second);
+  }
+
+  ros::Duration(30).sleep();
+
+  ROS_INFO("Unloading 2d_camera");
+  cmi.stopComponent("2d_camera", "", "");
+
+  return 0;
+}
+```
+
+## Run the Example
+
+For this demo you need a usb camera (laptop's integrated camera or a webcam will work just fine) and the [`usb_cam`](http://wiki.ros.org/usb_cam) package installed. If you don't have the package already then:
 
 ``` bash
 sudo apt install ros-noetic-usb-cam
 ```
 
 ``` bash
+# Launch TeMoto
 roslaunch tutorials_temoto_config temoto.launch temoto_namespace:=my_temoto
 ```
 
 ``` bash
+# Run the component_manager_client example
 rosrun tutorials_temoto_config component_manager_client __ns:=my_temoto
 ```
 
-The component_manager_client is a node with a CMI object that can communicate with the Component Manager subsystem, thus it is able to access resources. In this example we load a usb camera for 30 seconds and then unload the resource.
-
-Once the node is running, you should be able to see the topics related to the usb cam among there are:
-* /my_temoto/usb_cam/camera_info
-* /my_temoto/usb_cam/image_raw
-* /my_temoto/usb_cam/image_raw/compressed
-
-Or you can visualize it using rqt:
+You should see the following output in the terminal:
 ``` bash
-rqt
+[ INFO] [1681746517.606458622]: Loading 2d_camera
+[ INFO] [1681746517.612016942]: * camera_data: /my_temoto/usb_cam/image_raw
+[ INFO] [1681746517.612037191]: * camera_data_compressed: /my_temoto/usb_cam/image_raw/compressed
+[ INFO] [1681746517.612049975]: * camera_info: /my_temoto/usb_cam/camera_info
+[ INFO] [1681746547.612175510]: Unloading 2d_camera
 ```
-Open the Plugins/Visualization/image view tab and select the `/my_temoto/usb_cam/image_raw` topic.
 
-Task: Replicate the same demo using a TeMoto Action. You should be able to load a resource (usb_cam) using the component manager interface. 
-Launch TeMoto and trigger the TeMoto action you just created.
+## Code Explained
+
+>``` c++
+>temoto_component_manager::ComponentManagerInterface cmi(true);
+>```
+>Create CM Interface object that provides a simplified API for communicating with the Component Manager. The boolean "true", that's passed to the constructor of CM interface tells it whether it should be initialised immediately, or that's done later by the user.
+
+<br/>
+
+>``` c++
+>cmi.registerComponentStatusCallback(componentFailureCallback);
+>```
+>You can register a custom routine (not required) where component updates or failures are reported.
+
+<br/>
+
+>``` c++
+>auto responded_topics = cmi.startComponent("2d_camera");
+>```
+>Use the `startComponent` method to load a component based on its type (e.g., *2d_camera*). After the component has been loaded, the method will return an object that contains the list of published (output) and subscribed (input) topics, which you can use to dynamically subrscribe/publish to.
+
+<br/>
+
+>``` c++
+>for (const auto& topic : responded_topics.getOutputTopics())
+>{
+>  ROS_INFO_STREAM("* " << topic.first << ": " << topic.second);
+>}
+>```
+>Just an example how you can accesss the output topics. Similarly, `getInputTopics` method can be used to access the input topics.
+
+<br/>
+
+>``` c++
+>cmi.stopComponent("2d_camera", "", "");
+>```
+>Stop the component. Since this particular demo application is finished at that point, it is not strictly necessary to explicitly stop the component, as the destructor of `cmi` object automatically stops all loaded components. 
+
+<br/>
+
+## Integration details
+
+As a standard with ROS packages, you have to modify the `CMakeLists.txt` and `package.xml` files
+
+### CMakeLists
+
+Add `temoto_component_manager` to the `find_package` macro and declare it as a dependency of your custom package. The simplest way to make your custom targets (executables, libraries) link with `temoto_component_manager` is to use the `catkin_LIBRARIES` variable: 
+
+``` cmake
+find_package(catkin REQUIRED COMPONENTS
+  <other-packages>
+  temoto_component_manager
+)
+
+catkin_package(
+  ...
+  CATKIN_DEPENDS <other-deps> temoto_component_manager 
+)
+
+add_executable(my_custom_exec
+  src/my_custom_exec.cpp
+)
+add_dependencies(my_custom_exec
+  ${catkin_EXPORTED_TARGETS} 
+  ${${PROJECT_NAME}_EXPORTED_TARGETS}
+)
+target_link_libraries(my_custom_exec
+  ${catkin_LIBRARIES}
+)
+```
+
+### package.xml
+
+Add `temoto_component_manager` as a dependency:
+
+``` xml
+<depend>temoto_component_manager</depend>
+```
+
 
 # Component Pipes - tutorial
 
@@ -117,7 +234,7 @@ ar_tag_tracking:
 
 ## Run an example
 
-This repo contains an example setup for demonstrating components. In this demonstration, three components will be combined into a pipe where each component is subscribing and publishing `std_msgs::string` messages. The output of the final component within the pipe is a sentence, which reads *"The pipe is working like it is supposed to"* and *"The data is flowing properly"*. The point is that each component has added only a part of the sentence, thus demonstrating that the pipe is truly working like a pipeline. 
+The `temoto_tutorials` repo contains an example setup for demonstrating components. In this demonstration, three components will be combined into a pipe where each component is subscribing and publishing `std_msgs::string` messages. The output of the final component within the pipe is a sentence, which reads *"The pipe is working like it is supposed to"* and *"The data is flowing properly"*. The point is that each component has added only a part of the sentence, thus demonstrating that the pipe is truly working like a pipeline. 
 
 The [`components.yaml`](https://github.com/temoto-framework-demos/temoto_tutorials/blob/main/tutorials_temoto_config/tutorials_temoto_config/config/components.yaml) contains three component descriptions named "String spammer 0", "String spammer 1" and "String spammer 2". The source code can be found [here](https://github.com/temoto-framework-demos/temoto_tutorials/tree/main/tutorials_temoto_config/tutorials_temoto_config/src). Now the [`pipes.yaml`](https://github.com/temoto-framework-demos/temoto_tutorials/blob/main/tutorials_temoto_config/tutorials_temoto_config/config/pipes.yaml) outlines how these components should be combined. Note that only component and topic types are used and no specific names are mentioned. This allows to dynamically resolve to any alternative if necessary.
 
