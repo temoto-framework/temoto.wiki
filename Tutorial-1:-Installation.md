@@ -49,7 +49,11 @@ rosdep install --from-paths src --ignore-src -r -y
 
 ``` bash
 cd <your-catkin-ws-dir>
-catkin build  
+catkin build
+
+# Note when the build is finished you are 
+# reminded to source your catkin workspace
+source devel/setup.bash  
 ```
 
 ---
