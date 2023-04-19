@@ -40,6 +40,9 @@ git clone --recursive https://github.com/temoto-framework-demos/temoto_tutorials
 # Source ROS if you haven't yet
 source /opt/ros/<your-ros-distro>/setup.bash
 
+# Install python-is-python3
+sudo apt install python-is-python3
+
 # Install the dependencies
 cd ..
 rosdep install --from-paths src --ignore-src -r -y
