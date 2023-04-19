@@ -6,11 +6,11 @@ If you want to get the whole TeMoto framework, then follow the instructions belo
 
 **1) Set up ROS and create a catkin workspace:**
 
-You can skip this part if you already have ROS and catkin workspace set up.
+You can skip this part if you already have ROS and catkin workspace set up, but only if you set it up with catkin_tools installed.
 
 - [Setting up ROS](http://wiki.ros.org/ROS/Installation)
 - [Installing catkin_tools](https://catkin-tools.readthedocs.io/en/latest/installing.html)
-- [Creating a catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace>)
+- [Creating a catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)
 
 **2-a) git clone temoto repository:**
 
