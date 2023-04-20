@@ -72,7 +72,7 @@ The basis for an action can be easily generated via TeMoto Action Assistant. Sin
 
 
 ``` bash
-roslaunch <tutorials_temoto_config> action_assistant.launch
+roslaunch <custom_temoto_config> action_assistant.launch
 ```
 This should bring up the start screen of the action assistant, depicted in Fig. 1. 
 
@@ -93,37 +93,37 @@ Go to the *"UMRF Editor"* tab (depicted in Fig. 2). This tab consists of 2 main 
 * Item Editor section, which allows to edit the currently active item in the UMRF Viewer.
 
 <p align="center">
-  <img src="figures/temoto_actions/UMRF_Editor_1.png" alt="UMRF Editor" class="center" width="500"/>
+  <img src="figures/temoto_actions/UMRF_Editor_1.png" alt="UMRF Editor" class="center" width="600"/>
 </p> 
 
 >**Figure 2:**  UMRF Editor tab
 
-Each action is represented with an interactive circle in the canvas, that you can drag & drop, or simply select to change its parameters in the Item Editor section. 
+Each action is represented with an interactive circle in the canvas, that you can move and edit in the Item Editor section. 
 
-* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"add_numbers"* 
+* Modify the name by clicking on the "Name:" item in the UMRF viewer and changing the name in the item editor. In the given example, let's call it *"multiply"* 
 * Add new input parameter by right-clicking on the "Input Parameters" item and selecting *"ADD parameter"*.
 
 <p align="center">
-  <img src="figures/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="500"/>
+  <img src="figures/temoto_actions/Add_Param.png" alt="Add Parameters" class="center" width="00"/>
 </p> 
 
 >**Figure 3:**  UMRF Editor Adding parameters
 
 There is a dropdown menu with a list of pre-defined parameters that you can use, or it is also possible to create your own parameter structure in the custom tab. For now, select *"my_number (number)"* and click *"ok"*.
 
-* Select the newly created parameter and change its name to *"input_1"* and make sure the type is *"number"*.
-* Add another input parameter and change its name to *"input_2"* and its type to *"number"*.
-* Add an output parameter and change its name to *"output_1"* and its type to *"number"*.
+* Select the newly created parameter and change its name to `data` and make sure the type is *`number`*.
+* Add another input parameter and change its name to `multiplier` and its type to *`number`*.
+* Add an output parameter and change its name to `data` and its type to *`number`*.
 
-The UMRF is now done (end result shown in Fig. 4).
+The UMRF is now complete (end result shown in Fig. 4).
 
 
 
 <p align="center">
-  <img src="figures/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="500"/>
+  <img src="figures/temoto_actions/final_UMRF.png" alt="Final UMRF" class="center" width="600"/>
 </p> 
 
->**Figure 4:**  UMRF of add_numbers action with input and output parameters
+>**Figure 4:**  UMRF of `multiply` action with input and output parameters
 
 ## 3) Generate the action package
 
@@ -134,7 +134,7 @@ Go to the *"Generate Actions"*  tab (depicted in Fig. 5).
 * Generate the package by clicking the *"Generate"* button.
 
 <p align="center">
-  <img src="figures/temoto_actions/Generate_Package.png" alt="Generate Package" class="center" width="500"/>
+  <img src="figures/temoto_actions/Generate_Package.png" alt="Generate Package" class="center" width="600"/>
 </p> 
 
 >**Figure 5:**  Generate Action tab
@@ -147,8 +147,8 @@ Go to the *"Generate Actions"*  tab (depicted in Fig. 5).
 Now navigate to the generated package and open the `action` source file with your preferred editor. For example:
 
 ``` bash
-    cd <tutorials_temoto_config>/temoto_actions/ta_add_numbers/src
-    gedit ta_add_numbers.cpp
+    cd <custom_temoto_config>/temoto_actions/ta_multiply/src
+    gedit ta_multiply.cpp
 ```
 
 The action source file contains a bunch of things that are necessary for TeMoto, but we are going to focus on a ``executeTemotoAction()`` function. This function is invoked when the action is executed.
@@ -171,18 +171,15 @@ Locate the block comment which says "YOUR CODE HERE":
 ```
 
 
-and replace it with code that adds up the numbers and puts the result to the output parameter ``out_param_output_1``
+and replace it with code that multiplies the numbers and puts the result to the output parameter `out_param_data`
 
 ``` c++
     void executeTemotoAction()
     {
       getInputParameters();
-
-      out_param_output_1 = in_param_input_1 + in_param_input_2;
-      TEMOTO_INFO_STREAM("Adding numbers " 
-        << in_param_input_1 << " and " 
-        << in_param_input_2 << ". Result is " 
-        << out_param_output_1);
+      
+      out_param_data = in_param_data * in_param_multiplier;
+      TEMOTO_INFO("%f * %f = %f", in_param_data, in_param_multiplier, out_param_data);
 
       setOutputParameters();
     }
@@ -198,153 +195,156 @@ catkin build
 # (source your workspace)
 
 # In the first terminal, launch TeMoto 
-roslaunch <tutorials_temoto_config> temoto.launch temoto_namespace:=<namespace>
+roslaunch <custom_temoto_config> temoto.launch temoto_namespace:=<namespace>
 
 # In the second terminal, invoke the UMRF Graph
-roslaunch ta_add_numbers invoke_action.launch wake_word:=<namespace>
+roslaunch ta_multiply invoke_action.launch temoto_namespace:=<namespace>
 ```
->***Note** that the wake_word must match the temoto_namespace defined when launched TeMoto, by default it is `<tutorials_temoto_config>` (see [Tutorial 2: "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config) for more details).*
 
 The first terminal, where you launched TeMoto, should show:
 
 ``` terminal
-[tutorials_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 0. and 0. Result is 0.
+[custom_temoto_config/action_engine/TaMultiply_0::executeTemotoAction] 0.0 * 0.0 = 0.0
 ```
 
-You can change the input values (denoted as ``pvf_value``) by modifying the `test/<name_temoto_action>.umrfg.json` under your action package root folder like so:
+You can change the input values (denoted as ``pvf_value``) by modifying the `test/ta_multiply.umrfg.json` under your action package root folder like so:
 
 ``` JSON
    {
-       "name": "TaAddNumbers",
-       "package_name": "ta_add_numbers",
-       "suffix": "0",
-       "notation": "",
-       "effect": "synchronous",
-       "input_parameters": {
-           "input_1": {
-               "pvf_type": "number",
-               "pvf_value": 8.4
-           },
-           "input_2": {
-               "pvf_type": "number",
-               "pvf_value": 1.2
-           }
-       },
-       "output_parameters": {
-           "output_1": {
-               "pvf_type": "number"
-           }
-       }
+       "name": "TaMultiply",
+        "package_name": "ta_multiply",
+        "id": 0,
+        "state": 0,
+        "effect": "synchronous",
+        "input_parameters": {
+            "data": {
+                "pvf_type": "number",
+                "pvf_value": 3.0
+            },
+            "multiplier": {
+                "pvf_type": "number",
+                "pvf_value": 11.0
+            }
+        },
+        "output_parameters": {
+            "data": {
+                "pvf_type": "number"
+            }
+        }
    }
 ```
 
 Save the file and run `invoke_action.launch` again (no need to recompile the code). The terminal output should now be:
 
 ``` terminal
-[tutorials_temoto_config/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
-[executeUmrfGraph] UMRF graph 'ta_add_numbers' invoked successfully.
-[tutorials_temoto_config/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 8.4 and 1.2. Result is 9.6
-[tutorials_temoto_config/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
-[monitoringLoop] Clearing umrf graph 'ta_add_numbers'
+[custom_temoto_config/action_engine/TaMultiply_0::executeTemotoAction] 3.0 * 11.0 = 33.0
 ```
 
 
 # Create a UMRF Graph
 
-You can also use the Action Assistant for creating UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycles). 
+You can also use the Action Assistant to create UMRF graphs. You can create as many actions as needed, and connect them in different configurations (sequential, concurrent, cycles). 
 
 
-### 6.1) Add a new action to the UMRF Editor canvas
+## 6.1) Add a new action to the UMRF Editor canvas
 
-There are two ways to insert actions to the UMRF Graph: 
-1) Right click on the UMRF Editor canvas and press ADD Action
-2) Type a description on the Graph description field, then highlight the description and right click *Annotate as action*
+You can create a new action on the canvas or reuse an existing action by doing a right click and either selecting *ADD Action* or *ADD Existing Action*
 
 <p align="center">
-  <img src="figures/temoto_actions/add_action.png" alt="Add action" class="center" width="500"/>
+  <img src="figures/temoto_actions/add_action.png" alt="Add action" class="center" width="600"/>
 </p> 
 
 >**Figure 6:** Add action to UMRF Graph
 
-For this example, let's create a new TeMoto action that takes the result of the add_numbers action (*output_1*), and multiplies it by a factor number.
+For this example, let's create a new TeMoto action `"pow"` that raises a number to the power of specified value (e.g., `2^3=8`).
 
-* Add a new action and name it *"multiply_numbers"*
-* Create one input parameters and change its name to *"output_1"* and make sure the type is *"number"*.
-> Note that in order to pass values between actions, the name of the input parameter on the child action must match the name of the output parameter of tha parent node.
-* Add another input parameter and change its name to *"factor"* and its type to *"number"*.
-* Add an output parameter and change its name to *"product"* and its type to *"number"*.
-* Change the Graph name to *"add_and_multiply"*
+* Add a new action and name it `pow`
+* Add an input parameter and change its name to `data` and make sure the type is *`number`*.
+* Add another input parameter and change its name to `exponent` and its type to *`number`*.
+* Add an output parameter and change its name to `data` and its type to *`number`*.
+* Change the Graph name to `pow_and_multiply`
 * In order to connect the actions, select the parent node, then right click over the child node, and click connect. An arrow from the parent node pointing to the child should appear now.
 
+> Note that in order to pass values between actions, the name of the input parameter on the child action must match the name of the output parameter of tha parent action.
+
 <p align="center">
-  <img src="figures/temoto_actions/add_and_multiply_graph.png" alt="Add action" class="center" width="500"/>
+  <img src="figures/temoto_actions/add_and_multiply_graph.png" alt="Add action" class="center" width="600"/>
 </p> 
 
->**Figure 7:** UMRF Graph with addition and multiplication actions in sequence
+>**Figure 7:** UMRF Graph with pow and multiplication actions in sequence
 
 * Click on the *"Generate Actions"* tab and *"Generate"* button to create the new Temoto action and the UMRF graph.
 
-Replace the block "YOUR CODE HERE" on *"ta_multiply_numbers.cpp"* with code that multiplies two numbers and puts the result on the "out_param_product" parameter.
+Replace the block "YOUR CODE HERE" in `ta_pow.cpp` with code that raises `in_param_data` to the power of `in_param_exponent` and puts the result on the `out_param_data` parameter:
 
 ``` c++
-out_param_product = in_param_output_1 * in_param_factor;
-TEMOTO_INFO_STREAM( in_param_output_1 << " times " << in_param_factor << " is " << out_param_product);
+// Make sure to include the cmath header!
+#include <cmath>
+
+...
+
+void executeTemotoAction()
+{
+  getInputParameters();
+  
+  out_param_data = std::pow(in_param_data, in_param_exponent);
+  TEMOTO_INFO("std::pow(%f, %f) = %f", in_param_data, in_param_exponent, out_param_data);
+
+  setOutputParameters();
+}
 ```
 
-### 6.2) Build and test the graph.
+## 6.2) Build and test the graph.
 
 ``` bash
 catkin build
 # (source your workspace)
 ```
 
-* Open the `"<tutorials_temoto_config>/umrf_graphs/add_and_multiply.umrfg.json"` file
-* Locate the *"input_1"*, and add *"pvf_value": 2.0*:
+* Open the `"<custom_temoto_config>/umrf_graphs/pow_and_multiply.umrfg.json"` file
+* Locate the `data` and `exponent` parameters of `TaPow` action, and add *"pvf_value"*:
 
-``` yaml
-    "input_1": {
-        "pvf_type": "number",
-        "pvf_value": 2.0
+``` json
+    "name": "TaPow",
+    "input_parameters": {
+        "data": {
+            "pvf_type": "number",
+            "pvf_value": 2
+        },
+        "exponent": {
+            "pvf_type": "number",
+            "pvf_value": 3
+        }
     }
 ```
-* Do the same for *"input_2"* and *"factor"* parameters with values 3.0 and 5.0 respectivelly.
+* Do the same for `multiplier` parameter of `TaMultiply` respectivelly (keep the `data` unchanged, we want the `TaPow` to return data to `TaMultiply` during runtime).
+
+``` json
+    "name": "TaMultiply",
+    "input_parameters": {
+        "data": {
+            "pvf_type": "number"
+        },
+        "multiplier": {
+            "pvf_type": "number",
+            "pvf_value": 2
+        }
+    }
+```
+
 * Invoke the graph:
 
 ``` bash
 # In the first terminal, launch TeMoto
-roslaunch <tutorials_temoto_config> temoto.launch temoto_namespace:=<namespace>
+roslaunch <custom_temoto_config> temoto.launch temoto_namespace:=<namespace>
 
 # In the second terminal, invoke the UMRF Graph
-rosrun temoto_action_engine umrf_graph_publisher <path_to_add_and_multiply.umrfg.json> <temoto_namespace>
+rosrun temoto_action_engine umrf_graph_publisher <path_to_pow_and_multiply.umrfg.json> <temoto_namespace>
 ```
 
 Now you should see :
 ``` bash
-[broadcastStartUmrfGraphCallback] Received a UMRF graph message ...
-[executeUmrfGraph] All actions in graph 'add_and_multiply' found.
-[executeUmrfGraph] UMRF graph 'add_and_multiply' initialized.
-[my_temoto/action_engine/TaAddNumbers_0::initializeTemotoAction] Action initialized
-[executeUmrfGraph] UMRF graph 'add_and_multiply' invoked successfully.
-[my_temoto/action_engine/TaAddNumbers_0::executeTemotoAction] Adding numbers 2 and 3. Result is 5
-[my_temoto/action_engine/TaMultiplyNumbers_0::initializeTemotoAction] Action initialized
-[my_temoto/action_engine/TaMultiplyNumbers_0::executeTemotoAction] 5 times 5 is 25
-[my_temoto/action_engine/TaAddNumbers_0::~TaAddNumbers] Action instance destructed
-[my_temoto/action_engine/TaMultiplyNumbers_0::~TaMultiplyNumbers] Action instance destructed
-[monitoringLoop] Clearing umrf graph 'add_and_multiply'
+[custom_temoto_config/action_engine/TaPow_0::executeTemotoAction] std::pow(2.000000, 3.000000) = 8.000000
+
+[custom_temoto_config/action_engine/TaMultiply_0::executeTemotoAction] 8.000000 * 2.000000 = 16.000000
 ```
-
-### 6.3) Add an existing action
-
-In order to add an existing action into the UMRF graph:
-* Type something into the *Graph description* field
-* Highlight it
-* Right click to get the *Annotate as Existing action* option
-* Select the desired TeMoto action from the list.
-
-It creates an action in the UMRF viewer canvas with the input and output parameters already set up. This is useful when we want to reuse the same action multiple times.
-
-<p align="center">
-  <img src="figures/temoto_actions/umrf_graph.png" alt="UMRF Graph" class="center" width="500"/>
-</p>
-
->**Figure 8:** Example of UMRF Graph with manipulation, gripper and navigation actions in sequence.
