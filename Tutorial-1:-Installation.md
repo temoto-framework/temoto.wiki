@@ -59,6 +59,21 @@ catkin build
 source devel/setup.bash  
 ```
 
+# Updating TeMoto
+
+TeMoto is updated every now and then, and thus the tutorials might assume a different version of TeMoto you might have installed earlier. Currently TeMoto has no release management and the updating process happens on the source code level. So in order to update TeMoto, along with all of its submodules:
+
+``` bash
+# navigate to the TeMoto repository
+cd <your-catkin-ws-dir>/src/temoto
+
+# pull the changes
+git pull
+
+# update the submodules
+git submodule update --init --recursive
+```
+
 ---
 
 **Next**: [Tutorial 2 - "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config)
