@@ -72,6 +72,7 @@ The basis for an action can be easily generated via TeMoto Action Assistant. Sin
 
 
 ``` bash
+# use the <custom_temoto_config> package you created in Tutorial 2
 roslaunch <custom_temoto_config> action_assistant.launch
 ```
 This should bring up the start screen of the action assistant, depicted in Fig. 1. 
