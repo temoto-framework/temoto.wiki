@@ -11,7 +11,7 @@ TeMoto configuration package, or TeMoto config in short, organizes all your appl
 The idea is that each robot you set up TeMoto for has its dedicated TeMoto config. Therefore we highly recommend to create and use a TeMoto configuration package as the basis of your TeMoto setup.
 
 > ***Note**: As each robot is expected to have a unique TeMoto config name, this name is by default
-used as a [ROS namespace](http://wiki.ros.org/Names) of robot-specific ROS nodes and topics. For example, when launching `temoto.launch` without any further arguments, then the name of the TeMoto config is assumed to be the namespace.*
+used as a [ROS namespace](http://wiki.ros.org/Names) of robot-specific ROS nodes and topics. For example, when launching `temoto.launch` without any further arguments, then the name of the TeMoto config is assumed to be the namespace. See the "[Launch TeMoto From Config](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config#launch-temoto-from-config)" section of this tutorial for more details.*
 
 # Generate a TeMoto Config Package
 
@@ -62,6 +62,78 @@ The default directory where the Action Assistant will generate the TeMoto Action
 
 * `custom_temoto_config/umrf_graphs`:
 The default directory where the Action Assistant will generate the UMRF graphs.
+
+# Launch TeMoto From Config
+
+As a small warm-up exercise, let's launch TeMoto and try to understand the concept of *TeMoto namespace* (or ROS namespaces in general).
+
+First launch TeMoto without specifying the namespace:
+
+``` bash
+roslaunch custom_temoto_config temoto.launch
+```
+
+And for example if you have a look at the available ROS services you would see the name of your TeMoto config appended in front of the service names:
+
+``` bash
+rosservice list
+
+/custom_temoto_config/component_manager/fetch
+/custom_temoto_config/component_manager/load_component
+/custom_temoto_config/component_manager/load_pipe
+/custom_temoto_config/component_manager/status
+/custom_temoto_config/component_manager/unloader
+/custom_temoto_config/get_umrf_graphs
+/custom_temoto_config/list_components_server
+/custom_temoto_config/list_pipes_server
+/custom_temoto_config/start_umrf_graph
+/custom_temoto_config/stop_umrf_graph
+/custom_temoto_config/temoto_action_engine/get_loggers
+/custom_temoto_config/temoto_action_engine/set_logger_level
+/custom_temoto_config/temoto_component_manager/get_loggers
+/custom_temoto_config/temoto_component_manager/set_logger_level
+/custom_temoto_config/temoto_process_manager/fetch
+/custom_temoto_config/temoto_process_manager/get_loggers
+/custom_temoto_config/temoto_process_manager/load_external_resource
+/custom_temoto_config/temoto_process_manager/set_logger_level
+/custom_temoto_config/temoto_process_manager/status
+/custom_temoto_config/temoto_process_manager/unloader
+```
+
+If you want to change the namespace to something different, maybe make it shorter or to something that resembles the name of your robot better, you can do that by using the `temoto_namespace` argument. First stop TeMoto via `Ctrl+C` and launch it again, but now under a different namespace:
+
+``` bash
+roslaunch custom_temoto_config temoto.launch temoto_namespace:=robot_xyz
+```
+
+And now if you check the available ROS services again, you should see `robot_xyz` instead of `custom_temoto_config`:
+
+``` bash
+rosservice list
+
+/robot_xyz/component_manager/fetch
+/robot_xyz/component_manager/load_component
+/robot_xyz/component_manager/load_pipe
+/robot_xyz/component_manager/status
+/robot_xyz/component_manager/unloader
+/robot_xyz/get_umrf_graphs
+/robot_xyz/list_components_server
+/robot_xyz/list_pipes_server
+/robot_xyz/start_umrf_graph
+/robot_xyz/stop_umrf_graph
+/robot_xyz/temoto_action_engine/get_loggers
+/robot_xyz/temoto_action_engine/set_logger_level
+/robot_xyz/temoto_component_manager/get_loggers
+/robot_xyz/temoto_component_manager/set_logger_level
+/robot_xyz/temoto_process_manager/fetch
+/robot_xyz/temoto_process_manager/get_loggers
+/robot_xyz/temoto_process_manager/load_external_resource
+/robot_xyz/temoto_process_manager/set_logger_level
+/robot_xyz/temoto_process_manager/status
+/robot_xyz/temoto_process_manager/unloader
+```
+
+>Just to recap namespacing, TeMoto namespace is necessary if you are working with multi-robot systems. Without a unique namespace the topics and services will likey conflict with eachother. Thus namespaces are heavily utilized in TeMoto by default. 
 
 ---
 
