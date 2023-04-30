@@ -73,7 +73,9 @@ git pull
 # update the submodules
 git submodule update --init --recursive
 ```
+
 If there were updates, be sure to build your workspace again following the directions above.
+
 ---
 
 **Next**: [Tutorial 2 - "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config)
