@@ -141,7 +141,7 @@ roslaunch tutorials_temoto_config temoto_husky.launch temoto_namespace:=my_temot
 
 Initialize the robot
 ``` bash
-roslaunch ta_initialize_robot invoke_action.launch wake_word:=my_temoto
+roslaunch ta_initialize_robot invoke_action.launch temoto_namespace:=my_temoto
 ```
 Wait until the robot is fully initialized
 You should see in the terminal 
@@ -151,7 +151,7 @@ vaultbot_sim initialized
 
 Trigger the TeMoto Action
 ``` bash
-roslaunch ta_navigate_robot invoke_action.launch wake_word:=my_temoto
+roslaunch ta_navigate_robot invoke_action.launch temoto_namespace:=my_temoto
 ```
 
 Once the robot reaches the location, you should see in the terminal
