@@ -89,6 +89,7 @@ You should see the following output in the terminal:
 [ INFO] [1681746517.612049975]: * camera_info: /my_temoto/usb_cam/camera_info
 [ INFO] [1681746547.612175510]: Unloading 2d_camera
 ```
+Many laptops include a small LED by the camera to let you know that the resource is being used by an application. You can check to see if this light is active while the component is running.
 
 ## Code Explained
 
