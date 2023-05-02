@@ -15,7 +15,7 @@ This tutorial walks you through the steps how to connect and control Robotont us
 
 > ***Note**: If this is the first time you connect to the robot, you need access to internet in order to download TeMoto. The simplest option is to connect it via an ethernet cable.
 * Using the ethernet wire, connect robotont to a switch with internet access.
-* Robotont broadcast its own hotspot upon start up with SSID "roboton-#" where # corresponds to the ID of the robot. For example, in order to access robotont with ID 7, you need to connect to the network called "robotont-7". Ask the instructor for the password.
+* Robotont broadcast its own hotspot upon start up with SSID "robotont-#" where # corresponds to the ID of the robot. For example, in order to access robotont with ID 7, you need to connect to the network called "robotont-7". Ask the instructor for the password.
 
 * SSH to the robot  
 Once you successfully connect to the robot, you can SSH to it to put your code on the onboard computer. Use the following command
@@ -49,7 +49,7 @@ rosdep install --from-paths src --ignore-src -r -y
 ``` 
 
 * Create your own TeMoto Config Package  
- <your>_temoto_config  
+ \<your>_temoto_config  
 Refer to the [Tutorial 2 - "TeMoto Config"](https://github.com/temoto-framework/temoto/wiki/Tutorial-2:-TeMoto-Config)
 
 * Add the robot to the robot_description.yaml file  
