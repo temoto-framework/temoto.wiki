@@ -35,7 +35,7 @@ systemctl stop robotont.service
 * Create a new Catkin Workspace and clone the TeMoto framework  
 ``` bash
 # Since "catkin_ws" already exists on Robotont, let's call it temoto_ws
-mkdir temoto_ws/src
+mkdir -p temoto_ws/src
 
 # Navigate to the src folder
 cd temoto_ws/src
