@@ -71,7 +71,7 @@ Refer to [Tutorial 6 - "Using the Robot Manager"](https://github.com/temoto-fram
       scan_topic: "scan"
     driver:
       package_name: "robotont_support" 
-      executable: "robotont_driver.launch"
+      executable: "robotont_bringup.launch"
       odom_topic: "odom"
       cmd_vel_topic: "cmd_vel"
 ```
