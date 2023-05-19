@@ -14,7 +14,7 @@
 | [![I](https://img.youtube.com/vi/ATy63GZ-R8A/hqdefault.jpg)](https://www.youtube.com/watch?v=ATy63GZ-R8A) [Resourse registar fault tolerance](https://www.youtube.com/watch?v=ATy63GZ-R8A) | Resource registar allows to restart and recover from failures in a navigation task.| Resource registar|
 | [![I](https://img.youtube.com/vi/BW8uhWVDYA8/hqdefault.jpg)](https://www.youtube.com/watch?v=BW8uhWVDYA8) [Heterogeneous Multi-Robot Collaboration](https://www.youtube.com/watch?v=BW8uhWVDYA8) | Control of a heterogeneous multi-robot system that is tasked to transport an object from one point to another.| TeMoto_Robot_Manager|
 | [![I](https://img.youtube.com/vi/FsC-puN8q9w/hqdefault.jpg)](https://www.youtube.com/watch?v=FsC-puN8q9w) [Knowledge Representation & Sharing Demo](https://www.youtube.com/watch?v=FsC-puN8q9w) | Sharing semantic and topological data between robots, demonstrated in a trash collecting mission.| TeMoto_Context_Manager|
-
+| [![I](https://img.youtube.com/vi/E3RwfcX1KpM/hqdefault.jpg)](https://www.youtube.com/watch?v=E3RwfcX1KpM) [Integration of GPT-3 and TeMoto framework](https://www.youtube.com/watch?v=E3RwfcX1KpM) | Multimodal Grounding for Embodied AI via Augmented Reality Headsets for Natural Language Driven Task Planning.| TeMoto_Robot_Manager UMRF|
 
 
 
